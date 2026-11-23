@@ -155,3 +155,5 @@
 .btn-primary {
   @apply bg-mint text-ink border-mint no-underline;
 }
+
+.panels { @apply border-line bg-surface w-[45vw] shrink-0 border-l-2 p-6; }
