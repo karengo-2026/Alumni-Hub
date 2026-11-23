@@ -7,6 +7,6 @@ import LessonPage from './pages/LessonPage.tsx'
 export default createRoutesFromElements(
   <Route path="/" element={<App />}>
     <Route index element={<Home />} />
-    <Route path='/lessons/:id' element={<LessonPage />} />
+    <Route path="/lessons/:id" element={<LessonPage />} />
   </Route>,
 )
