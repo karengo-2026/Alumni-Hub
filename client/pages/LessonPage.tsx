@@ -1,12 +1,20 @@
 import { useParams } from 'react-router'
 import { useLesson } from '../hooks/useLesson'
-import LecturePanel from '../components/LecturePanel'
-import HandbookPanel from '../components/HandbookPanel'
+import { useState } from 'react'
+
+//New type for "ActivePanel"
+type ActivePanel =
+  { type: 'handbook'; id: number } | { type: 'lecture'; id: number } | null
 
 export function LessonPage() {
   const { id } = useParams()
 
   const { data: lessons, isLoading, error } = useLesson(Number(id))
+
+  //useState
+  const [activePanel, setActivePanel] = useState<ActivePanel>(null)
+
+  //onClick function to set state
 
   if (isLoading) {
     return <p>Loading....</p>
@@ -24,16 +32,15 @@ export function LessonPage() {
   const currentLectures = lessons.lectures
   const currentResources = lessons.resources
 
+  console.log(currentLesson)
+  console.log(currentLectures)
+  console.log(currentResources)
+
   return (
     <>
-      {/* Hard coded into return for now - LecturePanel */}
-      <LecturePanel lectures={currentLectures} onClose={() => {}}>
-        <p>{currentLesson.name}</p>
-      </LecturePanel>
-      {/* Hard coded into return for now - HandbookPanel */}
-      <HandbookPanel resources={currentResources} onClose={() => {}}>
-        <p>{currentLesson.name}</p>
-      </HandbookPanel>
+      //Conditional rendering based on state - lecture
+      {activePanel?.type === 'lecture' && setActivePanel}
+      //Conditional rendering based on state - handbook
     </>
   )
 }
