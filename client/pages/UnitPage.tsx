@@ -25,10 +25,10 @@ function UnitPage() {
           {unit.lessons.map((lesson) => (
             <Link
               key={lesson.id}
-              to={`/units/${unit.id}/lessons/${lesson.lessonNumber}`}
+              to={`/units/${unit.id}/lessons/${lesson.id}`}
               className="list-row"
             >
-              <span className="num">{lesson.lessonNumber}</span>
+              <span className="num">{lesson.id}</span>
               <div className="grow-text">
                 <h3>{lesson.name}</h3>
                 {lesson.description && (
