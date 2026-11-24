@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 //New type for "ActivePanel"
 type ActivePanel =
-  { type: 'handbook'; id: number } | { type: 'lecture'; id: number } | null
+  { type: 'lesson'; id: number } | { type: 'lecture'; id: number } | { type: 'handbook'; id: number} | null
 
 export function LessonPage() {
   const { id } = useParams()
@@ -43,7 +43,7 @@ export function LessonPage() {
         <h3>Student Handbook</h3>
         //button to activate side panel //onClick function to set state
         //conditional rendering the panels
-        <button onClick={() => setActivePanel({type: 'handbook', id: currentLesson.id})}>
+        <button onClick={() => setActivePanel({type: 'lesson', id: currentLesson.id})}>
           <h4>{`${currentLesson.name}`}</h4>
         </button>
       </div>
