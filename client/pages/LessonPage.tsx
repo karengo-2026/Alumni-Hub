@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useParams } from 'react-router'
 import { useLesson } from '../hooks/useLesson'
 import LecturePanel from '../components/LecturePanel'
-import HandbookPanel from '../components/HandbookPanel'
+import HandbookPanel from '../components/ResourcePanel'
 
 //New type for "ActivePanel"
 type ActivePanel =
@@ -50,8 +50,8 @@ export function LessonPage() {
 
   // Find selectedResource
   const selectedResource = currentResources.find(
-    (resources) =>
-      activePanel?.id === resources.id && activePanel?.type === 'resource',
+    (resource) =>
+      activePanel?.id === resource.id && activePanel?.type === 'resource',
   )
 
   // Log unsued varibles
@@ -99,17 +99,24 @@ export function LessonPage() {
       <div>
         <h3>Extra Resources</h3>
         {currentResources.map((resource) => (
-          <button
-            key={resource.id}
-            onClick={() =>
-              setActivePanel({
-                type: 'resource',
-                id: resource.id,
-              })
-            }
-          >
-            {resource.title}
-          </button>
+          <div key={resource.id}>
+            {resource.type === "Docs" ? (
+              <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                {resource.title}
+              </a>
+            ) : (
+              <button
+                onClick={() =>
+                  setActivePanel({
+                    type: 'resource',
+                    id: resource.id,
+                  })
+                }
+              >
+                {resource.title}
+              </button>
+            )}
+          </div>
         ))}
       </div>
 
@@ -124,7 +131,7 @@ export function LessonPage() {
       {/* Conditional Resource Panel Rendering*/}
       {activePanel?.type === 'resource' && selectedResource && (
         <HandbookPanel
-          resources={selectedResource}
+          resource={selectedResource}
           onClose={() => setActivePanel(null)}
         />
       )}

@@ -3,10 +3,10 @@ import { Resource } from '../../models/resource'
 
 interface Props {
   onClose: () => void
-  resources: Resource
+  resource: Resource
 }
 
-export default function HandbookPanel({ onClose, resources }: Props) {
+export default function ResourcePanel({ onClose, resource }: Props) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -31,7 +31,14 @@ export default function HandbookPanel({ onClose, resources }: Props) {
       >
         X
       </button>
-      <p key={resources.id}>{resources.title}</p>
+      <p key={resource.id}>{resource.title}</p>
+            <iframe
+        src={resource.url}
+        title={resource.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="aspect-video w-full"
+      />
     </div>
   )
 }
