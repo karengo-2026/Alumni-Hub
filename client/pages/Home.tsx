@@ -63,7 +63,9 @@ export default function Home() {
           {String(lastLesson.lessonNumber).padStart(2, '0')}
         </span>
 
-        <span className="label">Continue where you left off (Placeholder)</span>
+        <span className="label text-lilac">
+          Continue where you left off (Placeholder)
+        </span>
         <h2>
           {String(lastLesson.lessonNumber).padStart(2, '0')} {lastLesson.name}
         </h2>
@@ -109,7 +111,7 @@ export default function Home() {
               {resource.type}
             </span>
             <span className="row-title">{resource.title}</span>
-            <span className="row-description">Read it here</span>
+            <span className="row-description">Read it here →</span>
           </a>
         ))}
       </section>

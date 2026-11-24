@@ -28,7 +28,9 @@ function UnitPage() {
               to={`/units/${unit.id}/lessons/${lesson.id}`}
               className="row"
             >
-              <span className="lesson-num">{lesson.id}</span>
+              <span className="lesson-num">
+                {String(lesson.id).padStart(2, '0')}
+              </span>
               <div className="row-title">
                 <h3>{lesson.name}</h3>
                 {lesson.description && (
