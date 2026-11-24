@@ -63,24 +63,20 @@ export default function Home() {
           {String(lastLesson.lessonNumber).padStart(2, '0')}
         </span>
 
-        <div className="hero-content">
-          <span className="hero-label">
-            Continue where you left off (Placeholder)
-          </span>
-          <h2>
-            {String(lastLesson.lessonNumber).padStart(2, '0')} {lastLesson.name}
-          </h2>
-          <span className="crumb">
-            Unit {lastLesson.unitNumber} · {lastLesson.unitName}
-          </span>
-          <p>{lastLesson.description}</p>
-          <Link
-            to={`/units/${lastLesson.unitId}/lessons/${lastLesson.lessonNumber}`}
-            className="btn btn-primary"
-          >
-            Resume →
-          </Link>
-        </div>
+        <span className="label">Continue where you left off (Placeholder)</span>
+        <h2>
+          {String(lastLesson.lessonNumber).padStart(2, '0')} {lastLesson.name}
+        </h2>
+        <span className="crumb">
+          Unit {lastLesson.unitNumber} · {lastLesson.unitName}
+        </span>
+        <p>{lastLesson.description}</p>
+        <Link
+          to={`/units/${lastLesson.unitId}/lessons/${lastLesson.lessonNumber}`}
+          className="btn btn-primary"
+        >
+          Resume →
+        </Link>
       </section>
 
       <section className="card">
@@ -101,23 +97,21 @@ export default function Home() {
           <Link to="/resources">See all {resources.length}</Link>
         </div>
 
-        <div className="list">
-          {resources.map((resource) => (
-            <a
-              key={resource.id}
-              href={resource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="list-row"
-            >
-              <span className="pill">{resource.type}</span>
-              <div className="grow-text">
-                <h3>{resource.title}</h3>
-              </div>
-              <span className="btn">Read it here</span>
-            </a>
-          ))}
-        </div>
+        {resources.map((resource) => (
+          <a
+            key={resource.id}
+            href={resource.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="row"
+          >
+            <span className={`pill pill-${resource.type.toLowerCase()}`}>
+              {resource.type}
+            </span>
+            <span className="row-title">{resource.title}</span>
+            <span className="row-description">Read it here</span>
+          </a>
+        ))}
       </section>
     </div>
   )

@@ -77,83 +77,146 @@
 /* ---------- Shared components ----------
    Use these class names in any component. Change a style here and it changes everywhere. */
 @layer components {
- .page {
+  /* Layout */
+  .page {
     @apply mx-auto flex w-full max-w-6xl flex-col gap-6;
   }
-  .crumb {
-    @apply font-mono text-sm;
+    /* Sidebar */
+  .sidebar {
+    @apply border-line bg-surface sticky top-0 flex h-screen w-72 shrink-0 flex-col gap-6 overflow-y-auto border-r-2 p-6;
+  }
+  .sidebar a {
+    @apply no-underline hover:bg-transparent;
+  }
+  .sidebar ul {
+    @apply flex flex-col gap-1.5;
+  }
+  .sidebar button {
+    @apply text-muted mt-1 text-xs;
+  }
+
+  /* Brand */
+  .side-brand {
+    @apply flex items-center gap-3;
+  }
+  .side-logo {
+    @apply bg-mint flex size-12 shrink-0 items-center justify-center rounded-full font-mono text-xl font-bold;
+  }
+  .side-brand strong {
+    @apply font-display block text-xl font-bold;
+  }
+
+  /* Units */
+  .side-unit-row {
+    @apply flex items-start gap-1 px-3 py-2;
+  }
+  .side-unit {
+    @apply text-muted text-sm;
+  }
+   .side-unit-row.active {
+    @apply bg-mint;
+  }
+  .side-unit-row.active a {
+    @apply font-bold;
+  }
+  .side-unit-row.active .side-unit,
+  .side-unit-row.active button {
+    @apply text-ink font-medium;
+  }
+
+  /* Lessons inside an open unit */
+  .sidebar ul ul {
+    @apply gap-0 pt-2 pl-14;
+  }
+  .sidebar ul ul a {
+    @apply flex items-baseline py-2 text-sm;
+  }
+
+  /* Home / Resources links */
+  .side-nav {
+    @apply border-line mt-auto flex flex-col border-t-2 pt-4;
+  }
+  .side-nav a {
+    @apply flex items-center justify-between px-4 py-3;
+  }
+  .side-nav a:hover,
+  .side-nav a.active {
+    @apply bg-mint;
+  }
+  .side-nav a.active {
+    @apply font-bold;
+  }  .panels {
+    @apply border-line bg-surface relative ml-auto w-[45vw] shrink-0 border-l-2 p-6;
+  }
+
+  /* Text */
+  .lesson-num {
+    @apply text-muted mr-2 font-mono font-normal;
   }
   .description {
     @apply text-muted text-lg;
   }
+  .label {
+    @apply text-muted font-body text-sm font-semibold tracking-widest uppercase;
+  }
+  .crumb {
+    @apply text-muted font-mono text-sm;
+  }
+ 
 
-  .card {
-    @apply border-line bg-surface flex flex-col gap-4 border-2 p-6;
-  }
-  .card h2 {
-    @apply text-xl;
-  }
-
-  .list {
-    @apply border-line flex flex-col border-2;
-  }
-  .list-row {
-    @apply border-line hover:bg-lilac flex items-center gap-7 border-t-2 px-6 py-4 no-underline;
-  }
-  .list-row:first-child {
-    @apply border-t-0;
-  }
-  .list-row h3 {
-    @apply font-body text-lg font-semibold;
-  }
-  .num {
-    @apply text-muted w-8 shrink-0 font-mono;
-  }
-  .grow-text {
-    @apply flex flex-2 flex-col gap-1;
-  }
-  .row-description {
-    @apply text-muted max-w-190 text-sm;
-  }
-
+  /* Buttons */
   .btn {
-    @apply border-line bg-surface inline-flex min-h-11 items-center rounded-full border-2 px-4 font-semibold;
+    @apply border-line bg-surface inline-flex min-h-11 items-center border-2 px-4 font-semibold no-underline;
   }
-}
+  .btn-primary {
+    @apply bg-mint border-mint text-ink;
+  }
 
- .tiles {
+  /* Cards, tiles, rows */
+  .card {
+    @apply border-line bg-surface flex flex-col gap-3 border-2 p-6;
+  }
+  .card h2,
+  .tile h3 {
+    @apply font-body text-lg font-bold;
+  }
+  .tiles {
     @apply grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4;
   }
   .tile {
-    @apply border-line bg-surface hover:bg-lilac flex flex-col gap-2 border-2 p-5 no-underline;
+    @apply border-line bg-surface hover:bg-lilac flex flex-col gap-1 border-2 p-4 no-underline;
   }
-  .tile h3 {
-    @apply font-body text-lg;
+  .row {
+    @apply border-line bg-surface hover:bg-lilac flex items-center gap-3 border-2 px-4 py-3 no-underline;
   }
+  .row-title {
+    @apply flex-1 font-medium;
+  }
+  .row-description {
+    @apply text-muted text-sm font-normal;
+  }
+
+  /* Pills */
   .pill {
-  @apply border-line bg-mint shrink-0 rounded-full border-2 px-4 py-1 font-mono text-sm;
-}
+    @apply bg-mint shrink-0 rounded-full px-6 py-0.5 text-sm font-semibold;
+  }
+  .pill-handbook {
+    @apply bg-lilac;
+  }
+  .pill-docs {
+    @apply bg-mint;
+  }
 
-.hero {
-  @apply bg-ink text-paper relative overflow-hidden p-10;
+  /* Home hero (the one exception) */
+  .hero {
+    @apply bg-ink text-paper relative flex flex-col items-start gap-4 overflow-hidden p-10;
+  }
+  .hero .label,
+  .hero .crumb,
+  .hero p {
+    @apply text-grey;
+  }
+  .hero-number {
+    @apply font-display text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
+  }
 }
-.hero-content {
-  @apply relative flex flex-col items-start gap-4;
-}
-.hero-label {
-  @apply text-mint font-mono text-sm tracking-widest uppercase;
-}
-.hero h2 {
-  @apply text-paper text-5xl;
-}
-.hero p {
-  @apply text-grey text-lg;
-}
-.hero-number {
-  @apply font-display text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
-}
-.btn-primary {
-  @apply bg-mint text-ink border-mint no-underline;
-}
-
-.panels { @apply border-line bg-surface w-[45vw] shrink-0 border-l-2 p-6; }
