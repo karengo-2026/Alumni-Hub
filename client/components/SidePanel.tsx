@@ -42,7 +42,7 @@ export default function SidePanel({ resource, onClose }: Props) {
             key={youtubeId}
             src={`https://www.youtube.com/embed/${youtubeId}`}
             title={`Video: ${resource.title}`}
-            className="my-4 aspect-video min-h-[200px] w-full border-0"
+            className="my-4 aspect-video min-h-50 w-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
