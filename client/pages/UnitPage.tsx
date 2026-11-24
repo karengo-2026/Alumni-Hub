@@ -23,13 +23,9 @@ function UnitPage() {
         <h2>Lessons</h2>
         <div className="list">
           {unit.lessons.map((lesson) => (
-            <Link
-              key={lesson.id}
-              to={`/units/${unit.id}/lessons/${lesson.id}`}
-              className="row"
-            >
+            <Link key={lesson.id} to={`/lessons/${lesson.id}`} className="row">
               <span className="lesson-num">
-                {String(lesson.id).padStart(2, '0')}
+                {String(lesson.lessonNumber).padStart(2, '0')}
               </span>
               <div className="row-title">
                 <h3>{lesson.name}</h3>
