@@ -1,14 +1,3 @@
-// LecturePanel.tsx – YouTube embed (youtube-nocookie.com/embed/ + youtubeId)
-// List of the lesson's other lectures to switch between, "Watch on YouTube" link
-{
-  /* <iframe
- src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
-  title={lecture.title}
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-  className="aspect-video w-full"
-/> */
-}
 import { useEffect } from 'react'
 import { Lecture } from '../../models/lecture'
 
@@ -43,9 +32,14 @@ export default function LecturePanel({ onClose, lecture }: Props) {
       >
         X
       </button>
-      {/* {lectures.map((lecture) => ( */}
       <p key={lecture.id}>{lecture.title}</p>
-      {/* ))} */}
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
+        title={lecture.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="aspect-video w-full"
+      />
     </div>
   )
 }
