@@ -17,7 +17,7 @@ interface Props {
   lectures: Lecture[]
 }
 
-export default function LecturePanel({ onClose, lectures}: Props) {
+export default function LecturePanel({ onClose, lectures }: Props) {
   // Escape functionality
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

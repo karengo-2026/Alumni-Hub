@@ -14,8 +14,6 @@ export function LessonPage() {
   //useState
   const [activePanel, setActivePanel] = useState<ActivePanel>(null)
 
-  //onClick function to set state
-
   if (isLoading) {
     return <p>Loading....</p>
   }
@@ -32,15 +30,23 @@ export function LessonPage() {
   const currentLectures = lessons.lectures
   const currentResources = lessons.resources
 
-  console.log(currentLesson)
+  // Log unsued varibles
   console.log(currentLectures)
   console.log(currentResources)
+  console.log(activePanel)
+  console.log(setActivePanel)
 
   return (
     <>
-      //Conditional rendering based on state - lecture
-      {activePanel?.type === 'lecture' && setActivePanel}
-      //Conditional rendering based on state - handbook
+      <h1>{`${currentLesson.lessonNumber} ${currentLesson.name}`}</h1>
+      <div>
+        <h3>Student Handbook</h3>
+        //button to activate side panel //onClick function to set state
+        //conditional rendering the panels
+        <button onClick={() => setActivePanel({type: 'handbook', id: currentLesson.id})}>
+          <h4>{`${currentLesson.name}`}</h4>
+        </button>
+      </div>
     </>
   )
 }
