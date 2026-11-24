@@ -4,6 +4,7 @@ import { useParams } from 'react-router'
 import { useLesson } from '../hooks/useLesson'
 import LecturePanel from '../components/LecturePanel'
 import HandbookPanel from '../components/ResourcePanel'
+import LessonPanel from '../components/LessonPanel'
 
 //New type for "ActivePanel"
 type ActivePanel =
@@ -132,6 +133,14 @@ export function LessonPage() {
       {activePanel?.type === 'resource' && selectedResource && (
         <HandbookPanel
           resource={selectedResource}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+
+      {/* Conditional Lesson Panel Rendering */}
+      {activePanel?.type === "lesson" && (
+        <LessonPanel 
+          lesson={currentLesson}
           onClose={() => setActivePanel(null)}
         />
       )}
