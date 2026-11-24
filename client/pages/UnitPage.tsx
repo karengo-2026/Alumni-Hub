@@ -26,10 +26,12 @@ function UnitPage() {
             <Link
               key={lesson.id}
               to={`/units/${unit.id}/lessons/${lesson.id}`}
-              className="list-row"
+              className="row"
             >
-              <span className="num">{lesson.id}</span>
-              <div className="grow-text">
+              <span className="lesson-num">
+                {String(lesson.id).padStart(2, '0')}
+              </span>
+              <div className="row-title">
                 <h3>{lesson.name}</h3>
                 {lesson.description && (
                   <p className="row-description">{lesson.description}</p>
@@ -43,5 +45,6 @@ function UnitPage() {
     </div>
   )
 }
+;<span className="btn">View</span>
 
 export default UnitPage
