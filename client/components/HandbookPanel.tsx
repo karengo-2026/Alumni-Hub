@@ -1,13 +1,12 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
 import { Resource } from '../../models/resource'
 
 interface Props {
   onClose: () => void
-  children: ReactNode
-  resources: Resource[]
+  resources: Resource
 }
 
-export default function HandbookPanel({ onClose, children, resources }: Props) {
+export default function HandbookPanel({ onClose, resources }: Props) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -32,10 +31,7 @@ export default function HandbookPanel({ onClose, children, resources }: Props) {
       >
         X
       </button>
-      {resources.map((resource) => (
-        <p key={resource.id}>{resource.title}</p>
-      ))}
-      {children}
+      <p key={resources.id}>{resources.title}</p>
     </div>
   )
 }

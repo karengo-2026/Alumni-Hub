@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { useLesson } from '../hooks/useLesson'
+import LecturePanel from '../components/LecturePanel'
+import HandbookPanel from '../components/HandbookPanel'
 
 //New type for "ActivePanel"
 type ActivePanel =
@@ -110,6 +112,22 @@ export function LessonPage() {
           </button>
         ))}
       </div>
+
+      {/* Conditional Lecture Panel Rendering */}
+      {activePanel?.type === 'lecture' && selectedLecture && (
+        <LecturePanel
+          lecture={selectedLecture}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+
+      {/* Conditional Resource Panel Rendering*/}
+      {activePanel?.type === 'resource' && selectedResource && (
+        <HandbookPanel
+          resources={selectedResource}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
     </>
   )
 }

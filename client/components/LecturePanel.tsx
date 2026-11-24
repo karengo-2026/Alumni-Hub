@@ -9,15 +9,15 @@
   className="aspect-video w-full"
 /> */
 }
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { Lecture } from '../../models/lecture'
 
 interface Props {
   onClose: () => void
-  lectures: Lecture[]
+  lecture: Lecture
 }
 
-export default function LecturePanel({ onClose, lectures }: Props) {
+export default function LecturePanel({ onClose, lecture }: Props) {
   // Escape functionality
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -43,9 +43,9 @@ export default function LecturePanel({ onClose, lectures }: Props) {
       >
         X
       </button>
-      {lectures.map((lecture) => (
-        <p key={lecture.id}>{lecture.title}</p>
-      ))}
+      {/* {lectures.map((lecture) => ( */}
+      <p key={lecture.id}>{lecture.title}</p>
+      {/* ))} */}
     </div>
   )
 }
