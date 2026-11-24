@@ -1,9 +1,83 @@
-import { Link } from 'react-router'
+import { useState } from 'react'
+import { Link, NavLink, useMatch } from 'react-router'
+import { useUnit, useUnits } from '../hooks/useUnits.ts'
+import type { Unit } from '../../models/unit.ts'
+
+// Helper function ai guided:
+function SidebarLessons({ unitId }: { unitId: number }) {
+  const { data: unit } = useUnit(unitId)
+
+  return (
+    <ul>
+      {unit?.lessons.map((lesson) => (
+        <li key={lesson.id}>
+          <Link to={`/units/${unitId}/lessons/${lesson.id}`}>
+            <span className="lesson-num">
+              {/* Pad single-digit lesson numbers with a leading zero, e.g. 01 */}
+              {String(lesson.id).padStart(2, '0')}
+            </span>
+            {lesson.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Helper function ai guided:
+function SidebarUnit({ unit }: { unit: Unit }) {
+  const match = useMatch('/units/:unitId/*')
+  const isActive = match?.params.unitId === String(unit.id)
+
+  const [open, setOpen] = useState(false)
+
+  return (
+    <li>
+      <div className={isActive ? 'side-unit-row active' : 'side-unit-row'}>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={`${open ? 'Collapse' : 'Expand'} Unit ${unit.number}`}
+        >
+          {open ? '▾' : '▸'}
+        </button>
+        <Link to={`/units/${unit.id}`} className="flex flex-col">
+          <span className="side-unit">Unit {unit.number}</span>
+          <span>{unit.name}</span>
+        </Link>
+      </div>
+      {open && <SidebarLessons unitId={unit.id} />}
+    </li>
+  )
+}
 
 function Sidebar() {
+  const { data: units } = useUnits()
+
   return (
-    <nav className="w-64 bg-white p-4">
-      <Link to="/">Alumni Hub</Link>
+    <nav className="sidebar">
+      <Link to="/" className="side-brand">
+        <span className="side-logo">A</span>
+        <span>
+          <strong>Alumni Hub</strong>
+          <small>Kārengo Collective</small>
+        </span>
+      </Link>
+
+      <h2 className="label">Course units</h2>
+      <ul>
+        {units?.map((unit) => (
+          <SidebarUnit key={unit.id} unit={unit} />
+        ))}
+      </ul>
+
+      <div className="side-nav">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/resources">
+          Resources & guides <small>43</small>
+        </NavLink>
+      </div>
     </nav>
   )
 }
