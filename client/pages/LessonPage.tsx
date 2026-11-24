@@ -7,7 +7,7 @@ import { useLesson } from '../hooks/useLesson'
 type ActivePanel =
   | { type: 'lesson'; id: number }
   | { type: 'lecture'; id: number }
-  | { type: 'handbook'; id: number }
+  | { type: 'resource'; id: number }
   | null
 
 export function LessonPage() {
@@ -35,22 +35,34 @@ export function LessonPage() {
     return <p>No lessons found</p>
   }
 
-  // Declare lesson property varibles 
+  // Declare lesson property varibles
   const currentLesson = lessons.lesson
   const currentLectures = lessons.lectures
   const currentResources = lessons.resources
 
+  // Find selectedLecture
+  const selectedLecture = currentLectures.find(
+    (lecture) =>
+      activePanel?.id === lecture.id && activePanel?.type === 'lecture',
+  )
+
+  // Find selectedResource
+  const selectedResource = currentResources.find(
+    (resources) =>
+      activePanel?.id === resources.id && activePanel?.type === 'resource',
+  )
+
   // Log unsued varibles
-  console.log(currentLectures)
   console.log(currentResources)
-  console.log(activePanel)
-  console.log(setActivePanel)
+  console.log(selectedLecture)
+  console.log(selectedResource)
 
   // Return information and buttons to the user
   return (
     <>
       <h1>{`${currentLesson.lessonNumber} ${currentLesson.name}`}</h1>
       <div>
+        {/* Lesson */}
         <h3>Student Handbook</h3>
         {/* Button to activate side panel and onClick property to set state*/}
         <button
@@ -62,9 +74,45 @@ export function LessonPage() {
         </button>
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
+
+      {/* Lectures */}
+      <div>
+        <h3>Lectures</h3>
+        {currentLectures.map((lecture) => (
+          <button
+            key={lecture.id}
+            onClick={() =>
+              setActivePanel({
+                type: 'lecture',
+                id: lecture.id,
+              })
+            }
+          >
+            {lecture.title}
+          </button>
+        ))}
+      </div>
+
+      {/* Resources */}
+      <div>
+        <h3>Extra Resources</h3>
+        {currentResources.map((resource) => (
+          <button
+            key={resource.id}
+            onClick={() =>
+              setActivePanel({
+                type: 'resource',
+                id: resource.id,
+              })
+            }
+          >
+            {resource.title}
+          </button>
+        ))}
+      </div>
     </>
   )
 }
 
-// Export LessonPage to use across our app 
+// Export LessonPage to use across our app
 export default LessonPage
