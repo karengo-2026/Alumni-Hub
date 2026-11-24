@@ -11,10 +11,10 @@ function SidebarLessons({ unitId }: { unitId: number }) {
     <ul>
       {unit?.lessons.map((lesson) => (
         <li key={lesson.id}>
-          <Link to={`/units/${unitId}/lessons/${lesson.id}`}>
+          <Link to={`/lessons/${lesson.id}`}>
             <span className="lesson-num">
               {/* Pad single-digit lesson numbers with a leading zero, e.g. 01 */}
-              {String(lesson.id).padStart(2, '0')}
+              {String(lesson.lessonNumber).padStart(2, '0')}
             </span>
             {lesson.name}
           </Link>
