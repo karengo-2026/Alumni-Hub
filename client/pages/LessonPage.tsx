@@ -55,11 +55,6 @@ export function LessonPage() {
       activePanel?.id === resource.id && activePanel?.type === 'resource',
   )
 
-  // Log unsued varibles
-  console.log(currentResources)
-  console.log(selectedLecture)
-  console.log(selectedResource)
-
   // Return information and buttons to the user
   return (
     <>
