@@ -60,7 +60,6 @@ export function LessonPage() {
     <div className="page">
       <span className="lesson-num">{currentLesson.lessonNumber}</span>
       <h1>{`${currentLesson.name}`}</h1>
-
       <div>
         {/* Lesson */}
         <h3>Student Handbook</h3>
@@ -77,7 +76,6 @@ export function LessonPage() {
         </div>
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
-
       {/* Lectures */}
       <div>
         <h3>Lectures</h3>
@@ -99,6 +97,18 @@ export function LessonPage() {
           </div>
         ))}
       </div>
+
+      {/* Code from Class */}
+      {currentLesson.codeFromClassUrl !== null && (
+        <div>
+          <h3>Code from Class</h3>
+          <div className="row">
+            <a href={currentLesson.codeFromClassUrl}>
+              {`${currentLesson.name}`}
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* Resources */}
       <div>
@@ -124,7 +134,6 @@ export function LessonPage() {
           </div>
         ))}
       </div>
-
       {/* Conditional Lecture Panel Rendering */}
       {activePanel?.type === 'lecture' && selectedLecture && (
         <LecturePanel
@@ -132,7 +141,6 @@ export function LessonPage() {
           onClose={() => setActivePanel(null)}
         />
       )}
-
       {/* Conditional Resource Panel Rendering*/}
       {activePanel?.type === 'resource' && selectedResource && (
         <HandbookPanel
@@ -140,7 +148,6 @@ export function LessonPage() {
           onClose={() => setActivePanel(null)}
         />
       )}
-
       {/* Conditional Lesson Panel Rendering */}
       {activePanel?.type === 'lesson' && (
         <LessonPanel
