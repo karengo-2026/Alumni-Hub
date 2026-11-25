@@ -21,7 +21,7 @@ test('opens a preview for a YouTube link regardless of resource type', async () 
     description: null,
   }
 
-  render(<ResourceList resources={[resource]} onPreview={onPreview} />)
+  render(<ResourceList resources={[resource]}/>)
 
   await user.click(screen.getByRole('button', { name: 'Custom hooks video' }))
 
@@ -30,8 +30,6 @@ test('opens a preview for a YouTube link regardless of resource type', async () 
 })
 
 test('renders an ordinary resource as an external link', () => {
-  const onPreview = vi.fn()
-
   const resource: Resource = {
     id: 2,
     unitId: null,
@@ -42,7 +40,7 @@ test('renders an ordinary resource as an external link', () => {
     description: null,
   }
 
-  render(<ResourceList resources={[resource]} onPreview={onPreview} />)
+  render(<ResourceList resources={[resource]}/>)
 
   const link = screen.getByRole('link', {
     name: 'Example documentation',
