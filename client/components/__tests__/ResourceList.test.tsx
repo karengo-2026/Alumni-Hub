@@ -17,7 +17,7 @@ test('renders an ordinary resource as an external link', () => {
     description: null,
   }
 
-  render(<ResourceList resources={[resource]}/>)
+  render(<ResourceList resources={[resource]} />)
 
   const link = screen.getByRole('link', {
     name: 'Example documentation',

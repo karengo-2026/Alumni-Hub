@@ -15,9 +15,7 @@ const resourceGroups = [
 ]
 
 export default function ResourcesPage() {
-  const [selectedResource] = useState<Resource | null>(
-    null,
-  )
+  const [selectedResource] = useState<Resource | null>(null)
   const [selectedUnit, setSelectedUnit] = useState('all')
   const [selectedType, setSelectedType] = useState<ResourceType | 'all'>('all')
   const { data: resources, isPending, isError } = useResources()
@@ -112,9 +110,7 @@ export default function ResourcesPage() {
                   {group.title} ({groupResources.length})
                 </h2>
 
-                <ResourceList
-                  resources={groupResources}
-                />
+                <ResourceList resources={groupResources} />
               </section>
             )
           })

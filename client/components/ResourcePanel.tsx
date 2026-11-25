@@ -32,7 +32,7 @@ export default function ResourcePanel({ onClose, resource }: Props) {
         X
       </button>
       <p key={resource.id}>{resource.title}</p>
-            <iframe
+      <iframe
         src={resource.url}
         title={resource.title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

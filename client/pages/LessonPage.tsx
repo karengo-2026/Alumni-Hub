@@ -96,7 +96,7 @@ export function LessonPage() {
         <h3>Extra Resources</h3>
         {currentResources.map((resource) => (
           <div key={resource.id}>
-            {resource.type === "Docs" ? (
+            {resource.type === 'Docs' ? (
               <a href={resource.url} target="_blank" rel="noopener noreferrer">
                 {resource.title}
               </a>
@@ -133,8 +133,8 @@ export function LessonPage() {
       )}
 
       {/* Conditional Lesson Panel Rendering */}
-      {activePanel?.type === "lesson" && (
-        <LessonPanel 
+      {activePanel?.type === 'lesson' && (
+        <LessonPanel
           lesson={currentLesson}
           onClose={() => setActivePanel(null)}
         />
