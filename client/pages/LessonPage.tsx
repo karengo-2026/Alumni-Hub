@@ -57,37 +57,46 @@ export function LessonPage() {
 
   // Return information and buttons to the user
   return (
-    <>
-      <h1>{`${currentLesson.lessonNumber} ${currentLesson.name}`}</h1>
+    <div className="page">
+      <span className="lesson-num">{currentLesson.lessonNumber}</span>
+      <h1>{`${currentLesson.name}`}</h1>
+
       <div>
         {/* Lesson */}
         <h3>Student Handbook</h3>
-        {/* Button to activate side panel and onClick property to set state*/}
-        <button
-          onClick={() =>
-            setActivePanel({ type: 'lesson', id: currentLesson.id })
-          }
-        >
-          {`${currentLesson.name}`}
-        </button>
+        <div className="row">
+          {/* Button to activate side panel and onClick property to set state*/}
+          <button
+            onClick={() =>
+              setActivePanel({ type: 'lesson', id: currentLesson.id })
+            }
+          >
+            <span className="pill bg-yellow mr-3">Video</span>
+            {`${currentLesson.name}`}
+          </button>
+        </div>
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
 
       {/* Lectures */}
       <div>
         <h3>Lectures</h3>
+
         {currentLectures.map((lecture) => (
-          <button
-            key={lecture.id}
-            onClick={() =>
-              setActivePanel({
-                type: 'lecture',
-                id: lecture.id,
-              })
-            }
-          >
-            {lecture.title}
-          </button>
+          <div className="row">
+            <button
+              key={lecture.id}
+              onClick={() =>
+                setActivePanel({
+                  type: 'lecture',
+                  id: lecture.id,
+                })
+              }
+            >
+              <span className="pill bg-lilac mr-3">Handbook</span>
+              {lecture.title}
+            </button>
+          </div>
         ))}
       </div>
 
@@ -139,7 +148,7 @@ export function LessonPage() {
           onClose={() => setActivePanel(null)}
         />
       )}
-    </>
+    </div>
   )
 }
 
