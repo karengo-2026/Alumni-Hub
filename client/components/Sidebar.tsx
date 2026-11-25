@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, NavLink, useMatch } from 'react-router'
 import { useUnit, useUnits } from '../hooks/useUnits.ts'
 import type { Unit } from '../../models/unit.ts'
 
@@ -8,13 +8,13 @@ function SidebarLessons({ unitId }: { unitId: number }) {
   const { data: unit } = useUnit(unitId)
 
   return (
-    <ul className="pl-6">
+    <ul>
       {unit?.lessons.map((lesson) => (
         <li key={lesson.id}>
-          <Link to={`/units/${unitId}/lessons/${lesson.id}`}>
-            <span className="num">
+          <Link to={`/lessons/${lesson.id}`}>
+            <span className="lesson-num">
               {/* Pad single-digit lesson numbers with a leading zero, e.g. 01 */}
-              {String(lesson.id).padStart(2, '0')}
+              {String(lesson.lessonNumber).padStart(2, '0')}
             </span>
             {lesson.name}
           </Link>
@@ -26,11 +26,14 @@ function SidebarLessons({ unitId }: { unitId: number }) {
 
 // Helper function ai guided:
 function SidebarUnit({ unit }: { unit: Unit }) {
+  const match = useMatch('/units/:unitId/*')
+  const isActive = match?.params.unitId === String(unit.id)
+
   const [open, setOpen] = useState(false)
 
   return (
     <li>
-      <div className="flex items-start gap-2">
+      <div className={isActive ? 'side-unit-row active' : 'side-unit-row'}>
         <button
           type="button"
           onClick={() => setOpen(!open)}
@@ -40,7 +43,7 @@ function SidebarUnit({ unit }: { unit: Unit }) {
           {open ? '▾' : '▸'}
         </button>
         <Link to={`/units/${unit.id}`} className="flex flex-col">
-          <span className="crumb">Unit {unit.number}</span>
+          <span className="side-unit">Unit {unit.number}</span>
           <span>{unit.name}</span>
         </Link>
       </div>
@@ -53,23 +56,27 @@ function Sidebar() {
   const { data: units } = useUnits()
 
   return (
-    <nav className="w-64 bg-white p-4">
-      <Link to="/">Alumni Hub</Link>
+    <nav className="sidebar">
+      <Link to="/" className="side-brand">
+        <span className="side-logo">A</span>
+        <span>
+          <strong>Alumni Hub</strong>
+          <small>Kārengo Collective</small>
+        </span>
+      </Link>
 
-      <h2>Course units</h2>
+      <h2 className="label">Course units</h2>
       <ul>
         {units?.map((unit) => (
           <SidebarUnit key={unit.id} unit={unit} />
         ))}
       </ul>
 
-      <div className="flex flex-col gap-2">
-        <Link to="/" className="btn">
-          Home
-        </Link>
-        <Link to="/resources" className="btn">
-          Resources
-        </Link>
+      <div className="side-nav">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/resources">
+          Resources & guides <small>43</small>
+        </NavLink>
       </div>
     </nav>
   )

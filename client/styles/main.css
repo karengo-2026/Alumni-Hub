@@ -1,12 +1,21 @@
-/* Google Fonts must be imported before Tailwind */
+
+/* =========================================================
+   1. IMPORTS
+   ========================================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
 @import 'tailwindcss';
 
-/* ---------- Master tokens ----------
-   Each colour becomes bg-*, text-*, border-* (e.g. bg-mint, text-ink, border-line)
-   Each font becomes font-* (font-display, font-body, font-mono) */
+
+/* =========================================================
+   2. DESIGN TOKENS
+   Colours and fonts available as Tailwind utilities.
+   Examples: bg-mint, text-ink, font-display
+   ========================================================= */
+
 @theme {
-  /* Brand */
+  /* Brand colours */
   --color-ink: #000000;
   --color-paper: #f2f2ef;
   --color-surface: #ffffff;
@@ -25,135 +34,360 @@
   --font-mono: 'DM Mono', ui-monospace, Menlo, monospace;
 }
 
-/* ---------- Default typography ----------
-   Applies to plain tags with no classes. Add utilities on top to tweak. */
+
+/* =========================================================
+   3. BASE STYLES
+   Default typography and HTML elements.
+   ========================================================= */
+
 @layer base {
   body {
     @apply bg-grey font-body text-ink text-base font-medium leading-relaxed antialiased;
   }
 
+  /* Headings */
   h1,
   h2,
   h3,
   h4 {
     @apply font-display text-balance font-bold;
   }
+
   h1 {
     @apply text-4xl leading-tight tracking-tight md:text-5xl;
   }
+
   h2 {
     @apply text-2xl leading-snug tracking-tight md:text-3xl;
   }
+
   h3 {
     @apply text-xl leading-snug;
   }
+
   h4 {
     @apply text-lg;
   }
 
-  p {
+  /* Body text */
+  /* p {
     @apply max-w-prose;
+  } */
+
+  small {
+    @apply text-muted text-sm;
   }
 
+  /* Links */
   a {
     @apply hover:bg-mint underline decoration-2 underline-offset-4;
   }
 
+  /* Code */
   code,
   kbd,
   pre {
     @apply font-mono text-sm;
   }
 
-  small {
-    @apply text-muted text-sm;
-  }
-
+  /* Accessibility */
   :focus-visible {
     @apply outline-ink outline-2 outline-offset-2;
   }
 }
 
-/* ---------- Shared components ----------
-   Use these class names in any component. Change a style here and it changes everywhere. */
+
+/* =========================================================
+   4. SHARED COMPONENT STYLES
+   Reusable styles used across multiple components.
+   ========================================================= */
+
 @layer components {
- .page {
+
+  /* -------------------------------------------------------
+     Layout
+     ------------------------------------------------------- */
+
+  .page {
     @apply mx-auto flex w-full max-w-6xl flex-col gap-6;
   }
-  .crumb {
-    @apply font-mono text-sm;
+
+  .panels {
+  @apply border-line bg-paper fixed inset-y-0 right-0 z-20 flex w-[45vw] flex-col border-l-2;
+}
+  .scrim {
+    @apply bg-ink/35 fixed inset-0 z-10;
   }
+
+  .panel-head {
+    @apply border-line bg-surface flex items-start justify-between gap-3 border-b-2 px-6 pt-5 pb-4;
+  }
+
+  .panel-head h2 {
+    @apply text-2xl;
+  }
+
+  .panel-body {
+    @apply flex flex-1 flex-col gap-5 overflow-y-auto p-6;
+  }
+
+  .panel-foot {
+    @apply border-line bg-surface flex items-center justify-between gap-3 border-t-2 px-6 py-3.5;
+  }
+
+  .video {
+    @apply bg-ink aspect-video w-full;
+  }
+
+  .video iframe {
+    @apply size-full;
+  }
+
+
+
+  /* -------------------------------------------------------
+     Typography
+     ------------------------------------------------------- */
+
+  .lesson-num {
+    @apply text-muted mr-2 font-mono font-normal;
+  }
+
   .description {
     @apply text-muted text-lg;
   }
 
-  .card {
-    @apply border-line bg-surface flex flex-col gap-4 border-2 p-6;
+  .label {
+    @apply text-muted font-body text-sm font-semibold tracking-widest uppercase;
   }
-  .card h2 {
-    @apply text-xl;
+
+  .crumb {
+    @apply text-muted font-mono text-sm;
+  }
+
+
+  /* -------------------------------------------------------
+     Buttons
+     ------------------------------------------------------- */
+
+  .btn {
+  @apply border-line bg-surface inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-semibold no-underline;
+}
+
+  .btn-primary {
+    @apply bg-mint border-mint text-ink;
+  }
+
+
+  /* -------------------------------------------------------
+     Cards, Tiles & Rows
+     ------------------------------------------------------- */
+
+  .card {
+    @apply border-line bg-surface flex flex-col gap-3 border-2 p-6;
+  }
+
+  .card h2,
+  .tile h3 {
+    @apply font-body text-lg font-bold;
+  }
+
+  .tiles {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4;
+  }
+
+  .tile {
+    @apply border-line bg-surface hover:bg-lilac flex flex-col gap-1 border-2 p-4 no-underline;
+  }
+
+  .row {
+    @apply border-line bg-surface hover:bg-lilac flex items-center gap-3 border-2 px-4 py-3 no-underline;
+  }
+
+  .row-title {
+    @apply flex-1 font-medium;
+  }
+
+  .row-description {
+    @apply text-muted text-sm font-normal;
   }
 
   .list {
-    @apply border-line flex flex-col border-2;
-  }
-  .list-row {
-    @apply border-line hover:bg-lilac flex items-center gap-7 border-t-2 px-6 py-4 no-underline;
-  }
-  .list-row:first-child {
-    @apply border-t-0;
-  }
-  .list-row h3 {
-    @apply font-body text-lg font-semibold;
-  }
-  .num {
-    @apply text-muted w-8 shrink-0 font-mono;
-  }
-  .grow-text {
-    @apply flex flex-2 flex-col gap-1;
-  }
-  .row-description {
-    @apply text-muted max-w-190 text-sm;
-  }
-
-  .btn {
-    @apply border-line bg-surface inline-flex min-h-11 items-center rounded-full border-2 px-4 font-semibold;
-  }
+  @apply border-line bg-surface flex flex-col border-2;
 }
 
- .tiles {
-    @apply grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4;
-  }
-  .tile {
-    @apply border-line bg-surface hover:bg-lilac flex flex-col gap-2 border-2 p-5 no-underline;
-  }
-  .tile h3 {
-    @apply font-body text-lg;
-  }
+.list .row {
+  @apply border-0;
+}
+
+.list .row + .row {
+  @apply border-line border-t-2;
+}
+
+/* Playing lecture */
+.row.active {
+  @apply bg-mint;
+}
+
+/* Lesson names inside rows use an h3, which is too big by default */
+.row-title h3 {
+  @apply font-body text-base font-medium;
+}
+
+
+  /* -------------------------------------------------------
+     Pills
+     ------------------------------------------------------- */
+
   .pill {
-  @apply border-line bg-mint shrink-0 rounded-full border-2 px-4 py-1 font-mono text-sm;
+    @apply bg-mint font-mono shrink-0 rounded-full px-4 py-1 text-sm  border-line border-2;
+  }
+
+  .pill-handbook {
+    @apply bg-lilac;
+  }
+
+  .pill-docs {
+    @apply bg-mint;
+  }
+
+
+.pill-video, .pill-lecture, .pill-cheatsheet, .pill-stretch {
+  @apply bg-yellow;
 }
 
-.hero {
-  @apply bg-ink text-paper relative overflow-hidden p-10;
-}
-.hero-content {
-  @apply relative flex flex-col items-start gap-4;
-}
-.hero-label {
-  @apply text-mint font-mono text-sm tracking-widest uppercase;
-}
-.hero h2 {
-  @apply text-paper text-5xl;
-}
-.hero p {
-  @apply text-grey text-lg;
-}
-.hero-number {
-  @apply font-display text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
-}
-.btn-primary {
-  @apply bg-mint text-ink border-mint no-underline;
+.pill-code {
+  @apply bg-ink text-surface;
 }
 
-.panels { @apply border-line bg-surface w-[45vw] shrink-0 border-l-2 p-6; }
+
+/* =========================================================
+   5. SIDEBAR
+   Component-specific styles for Sidebar.tsx
+   ========================================================= */
+
+  /* Sidebar container */
+  .sidebar {
+    @apply border-line bg-surface sticky top-0 flex h-screen w-72 shrink-0 flex-col gap-6 overflow-y-auto border-r-2 p-6;
+  }
+
+  /* Sidebar defaults */
+  .sidebar a {
+    @apply no-underline hover:bg-transparent;
+  }
+
+  .sidebar ul {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .sidebar button {
+    @apply text-muted mt-1 text-xs;
+  }
+
+
+  /* -------------------------------------------------------
+     Sidebar Brand
+     ------------------------------------------------------- */
+
+  .side-brand {
+    @apply flex items-center gap-3;
+  }
+
+  .side-logo {
+    @apply bg-mint flex size-12 shrink-0 items-center justify-center rounded-full font-mono text-xl font-bold;
+  }
+
+  .side-brand strong {
+    @apply font-display block text-xl font-bold;
+  }
+
+
+  /* -------------------------------------------------------
+     Sidebar Units
+     ------------------------------------------------------- */
+
+  .side-unit-row {
+    @apply flex items-start gap-1 px-3 py-2  hover:bg-lilac;
+  }
+
+  .side-unit {
+    @apply text-muted text-sm;
+  }
+
+  /* Active unit */
+  .side-unit-row.active {
+    @apply bg-mint;
+  }
+
+  .side-unit-row.active a {
+    @apply font-bold;
+  }
+
+  .side-unit-row.active .side-unit,
+  .side-unit-row.active button {
+    @apply text-ink font-medium;
+  }
+
+
+  /* -------------------------------------------------------
+     Sidebar Lessons
+     ------------------------------------------------------- */
+
+ .sidebar ul ul {
+  @apply gap-0 pt-2 pl-8;
+}
+
+.sidebar ul ul a {
+  @apply flex items-baseline px-2 py-2 text-sm  hover:bg-lilac;
+}
+
+  .sidebar ul ul a.active {
+  @apply bg-mint text-ink font-semibold;
+}
+
+
+
+  /* -------------------------------------------------------
+     Sidebar Navigation
+     ------------------------------------------------------- */
+
+  .side-nav {
+    @apply border-line mt-auto flex flex-col border-t-2 pt-4;
+  }
+
+  .side-nav a {
+    @apply flex items-center justify-between px-4 py-3;
+  }
+
+  .side-nav a:hover,
+  .side-nav a.active {
+    @apply bg-mint;
+  }
+
+  .side-nav a.active {
+    @apply font-bold;
+  }
+}
+
+
+/* =========================================================
+   6. HOME HERO
+   Component-specific styles for the homepage hero.
+   ========================================================= */
+
+@layer components {
+
+  .hero {
+    @apply bg-ink text-paper relative flex flex-col items-start gap-4 overflow-hidden p-10;
+  }
+
+  .hero .label,
+  .hero .crumb,
+  .hero p {
+    @apply text-grey;
+  }
+
+  .hero-number {
+    @apply font-display text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
+  }
+}
