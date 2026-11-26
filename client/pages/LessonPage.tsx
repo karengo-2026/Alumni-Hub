@@ -77,7 +77,7 @@ export function LessonPage() {
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
       {/* Lectures */}
-      <div>
+     {currentLectures.length !== 0 && <div>
         <h3>Lectures</h3>
         {currentLectures.map((lecture) => (
           <div className="row">
@@ -96,6 +96,8 @@ export function LessonPage() {
           </div>
         ))}
       </div>
+}
+
 
       {/* Code from Class */}
       {currentLesson.codeFromClassUrl !== null && (
