@@ -77,27 +77,27 @@ export function LessonPage() {
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
       {/* Lectures */}
-     {currentLectures.length !== 0 && <div>
-        <h3>Lectures</h3>
-        {currentLectures.map((lecture) => (
-          <div className="row">
-            <button
-              key={lecture.id}
-              onClick={() =>
-                setActivePanel({
-                  type: 'lecture',
-                  id: lecture.id,
-                })
-              }
-            >
-              <span className="pill bg-lilac mr-3">Video</span>
-              {lecture.title}
-            </button>
-          </div>
-        ))}
-      </div>
-}
-
+      {currentLectures.length !== 0 && (
+        <div>
+          <h3>Lectures</h3>
+          {currentLectures.map((lecture) => (
+            <div className="row">
+              <button
+                key={lecture.id}
+                onClick={() =>
+                  setActivePanel({
+                    type: 'lecture',
+                    id: lecture.id,
+                  })
+                }
+              >
+                <span className="pill bg-lilac mr-3">Video</span>
+                {lecture.title}
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Code from Class */}
       {currentLesson.codeFromClassUrl !== null && (
@@ -113,42 +113,44 @@ export function LessonPage() {
       )}
 
       {/* Resources */}
-      <div>
-        <h3>Extra Resources</h3>
-        {currentResources.map((resource) => (
-          <div className="row" key={resource.id}>
-            {resource.type === 'Docs' ? (
-              <div>
-                <span className="pill bg-green mr-3 text-black">
-                  {resource.type}
-                </span>
-                <a
-                  href={resource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+      {currentResources.length !== 0 && (
+        <div>
+          <h3>Extra Resources</h3>
+          {currentResources.map((resource) => (
+            <div className="row" key={resource.id}>
+              {resource.type === 'Docs' ? (
+                <div>
+                  <span className="pill bg-green mr-3 text-black">
+                    {resource.type}
+                  </span>
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {resource.title}
+                  </a>
+                </div>
+              ) : (
+                <button
+                  onClick={() =>
+                    setActivePanel({
+                      type: 'resource',
+                      id: resource.id,
+                    })
+                  }
                 >
-                  {resource.title}
-                </a>
-              </div>
-            ) : (
-              <button
-                onClick={() =>
-                  setActivePanel({
-                    type: 'resource',
-                    id: resource.id,
-                  })
-                }
-              >
-                <span className="pill bg-green mr-3 text-black">
-                  {resource.type}
-                </span>
+                  <span className="pill bg-green mr-3 text-black">
+                    {resource.type}
+                  </span>
 
-                {resource.title}
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
+                  {resource.title}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
       {/* Conditional Lecture Panel Rendering */}
       {activePanel?.type === 'lecture' && selectedLecture && (
         <LecturePanel
