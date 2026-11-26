@@ -37,16 +37,6 @@ const resources = [
   },
 ]
 
-// Placeholder until we track the last lesson viewed (stretch goal: localStorage)
-// const lastLesson = {
-//   unitId: 1,
-//   unitNumber: '01',
-//   unitName: 'JavaScript Fundamentals',
-//   lessonNumber: 2,
-//   name: 'Git and GitHub',
-//   description: 'Version control for the whole project, every folder and file.',
-// }
-
 // First lesson in the seed (01 Pair Programming), for first-time visitors
 const FIRST_LESSON_ID = 1
 
