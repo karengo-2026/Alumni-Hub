@@ -117,6 +117,7 @@ export function LessonPage() {
           <div key={resource.id}>
             {resource.type === 'Docs' ? (
               <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                <span className='pill mr-3 bg-black text-white'>{resource.type}</span>
                 {resource.title}
               </a>
             ) : (
@@ -128,6 +129,7 @@ export function LessonPage() {
                   })
                 }
               >
+                <span className='pill mr-3 bg-black text-white'>{resource.type}</span>
                 {resource.title}
               </button>
             )}
