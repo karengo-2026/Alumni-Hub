@@ -62,18 +62,22 @@ export function LessonPage() {
       <h1>{`${currentLesson.name}`}</h1>
       <div>
         {/* Lesson */}
-        <h3>Student Handbook</h3>
-        <div className="row">
-          {/* Button to activate side panel and onClick property to set state*/}
-          <button
-            onClick={() =>
-              setActivePanel({ type: 'lesson', id: currentLesson.id })
-            }
-          >
-            <span className="pill bg-yellow mr-3">Handbook</span>
-            {`${currentLesson.name}`}
-          </button>
-        </div>
+        {currentLesson.handbookUrl !== null && (
+          <div>
+            <h3>Student Handbook</h3>
+            <div className="row">
+              {/* Button to activate side panel and onClick property to set state*/}
+              <button
+                onClick={() =>
+                  setActivePanel({ type: 'lesson', id: currentLesson.id })
+                }
+              >
+                <span className="pill bg-yellow mr-3">Handbook</span>
+                {`${currentLesson.name}`}
+              </button>
+            </div>
+          </div>
+        )}
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
       {/* Lectures */}
