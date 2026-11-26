@@ -243,7 +243,15 @@
     @apply bg-mint font-mono shrink-0 rounded-full px-4 py-1 text-sm  border-line border-2;
   }
 
-  .pill-handbook {
+    .pill-handbook,
+  .pill-cheatsheet,
+  .pill-stretch {
+    @apply bg-yellow;
+  }
+
+  .pill-video,
+  .pill-lecture,
+  .pill-guide {
     @apply bg-lilac;
   }
 
@@ -251,14 +259,9 @@
     @apply bg-mint;
   }
 
-
-.pill-video, .pill-lecture, .pill-cheatsheet, .pill-stretch {
-  @apply bg-yellow;
-}
-
-.pill-code {
-  @apply bg-ink text-surface;
-}
+  .pill-code {
+    @apply bg-ink text-surface;
+  }
 
 
 /* =========================================================

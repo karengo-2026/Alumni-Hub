@@ -1,6 +1,6 @@
 import { useResources } from '../hooks/useResources.ts'
 import { useState } from 'react'
-import type { Resource, ResourceType } from '../../models/resource.ts'
+import type { ResourceType } from '../../models/resource.ts'
 import AddResourceForm from '../components/AddResourceForm.tsx'
 import ResourceList from '../components/ResourceList.tsx'
 
@@ -15,7 +15,7 @@ const resourceGroups = [
 ]
 
 export default function ResourcesPage() {
-  const [selectedResource] = useState<Resource | null>(null)
+  // const [selectedResource] = useState<Resource | null>(null)
   const [selectedUnit, setSelectedUnit] = useState('all')
   const [selectedType, setSelectedType] = useState<ResourceType | 'all'>('all')
   const { data: resources, isPending, isError } = useResources()
@@ -39,14 +39,14 @@ export default function ResourcesPage() {
   })
 
   return (
-    <div
-      className={`grid items-start gap-6 p-6 ${
-        selectedResource ? 'lg:grid-cols-2' : ''
-      }`}
-    >
-      <section aria-labelledby="resources-heading">
-        <h1 id="resources-heading">Resources &amp; guides</h1>
+    <div className="page">
+      <h1 id="resources-heading">Resources &amp; guides</h1>
+      <p className="description">
+        Official docs, handbook guides and the cohort’s own cheat sheets,
+        grouped by the unit they help with.
+      </p>
 
+      <section aria-labelledby="resources-heading">
         <label htmlFor="unit-filter">Unit</label>
         <select
           id="unit-filter"
@@ -105,7 +105,7 @@ export default function ResourcesPage() {
             }
 
             return (
-              <section key={group.unitId ?? 'general'}>
+              <section className="card mb-4" key={group.unitId ?? 'general'}>
                 <h2>
                   {group.title} ({groupResources.length})
                 </h2>
