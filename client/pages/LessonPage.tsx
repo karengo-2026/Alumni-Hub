@@ -81,9 +81,8 @@ export function LessonPage() {
         <div>
           <h3>Lectures</h3>
           {currentLectures.map((lecture) => (
-            <div className="row">
+            <div key={lecture.id} className="row">
               <button
-                key={lecture.id}
                 onClick={() =>
                   setActivePanel({
                     type: 'lecture',
