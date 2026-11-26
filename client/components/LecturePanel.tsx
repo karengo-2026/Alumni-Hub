@@ -4,9 +4,16 @@ import { Lecture } from '../../models/lecture'
 interface Props {
   onClose: () => void
   lecture: Lecture
+  lectures: Lecture[]
+  onSelectedLecture: (id: number) => void
 }
 
-export default function LecturePanel({ onClose, lecture }: Props) {
+export default function LecturePanel({
+  onClose,
+  lecture,
+  lectures,
+  onSelectedLecture,
+}: Props) {
   // Escape functionality
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -40,6 +47,41 @@ export default function LecturePanel({ onClose, lecture }: Props) {
         allowFullScreen
         className="aspect-video w-full"
       />
+
+      {lectures.length > 1 && (
+        <div>
+          <h3>Other lectures</h3>
+          {lectures.map((lect) => {
+            if (lect.id === lecture.id) {
+              return (
+                <div className="row">
+                  <button
+                    type="button"
+                    onClick={() => onSelectedLecture(lect.id)}
+                    // className="absolute right-3 top-3 z-10 rounded-full p-2"
+                  >
+                    <span className="pill bg-lilac mr-3">Video</span>
+                    {lect.title}
+                  </button>
+                </div>
+              )
+            } else {
+              return (
+                <div className="row">
+                  <button
+                    type="button"
+                    onClick={() => onSelectedLecture(lect.id)}
+                    // className="absolute right-3 top-3 z-10 rounded-full p-2"
+                  >
+                    <span className="pill bg-lilac mr-3">Video</span>
+                    {lect.title}
+                  </button>
+                </div>
+              )
+            }
+          })}
+        </div>
+      )}
     </div>
   )
 }
