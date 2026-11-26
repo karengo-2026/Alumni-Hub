@@ -3,7 +3,6 @@ import { useState } from 'react'
 import type { Resource, ResourceType } from '../../models/resource.ts'
 import AddResourceForm from '../components/AddResourceForm.tsx'
 import ResourceList from '../components/ResourceList.tsx'
-import SidePanel from '../components/SidePanel.tsx'
 
 const resourceGroups = [
   { unitId: null, title: 'General' },
@@ -16,9 +15,7 @@ const resourceGroups = [
 ]
 
 export default function ResourcesPage() {
-  const [selectedResource, setSelectedResource] = useState<Resource | null>(
-    null,
-  )
+  const [selectedResource] = useState<Resource | null>(null)
   const [selectedUnit, setSelectedUnit] = useState('all')
   const [selectedType, setSelectedType] = useState<ResourceType | 'all'>('all')
   const { data: resources, isPending, isError } = useResources()
@@ -113,23 +110,13 @@ export default function ResourcesPage() {
                   {group.title} ({groupResources.length})
                 </h2>
 
-                <ResourceList
-                  resources={groupResources}
-                  onPreview={setSelectedResource}
-                />
+                <ResourceList resources={groupResources} />
               </section>
             )
           })
         )}
         <AddResourceForm />
       </section>
-
-      {selectedResource && (
-        <SidePanel
-          resource={selectedResource}
-          onClose={() => setSelectedResource(null)}
-        />
-      )}
     </div>
   )
 }

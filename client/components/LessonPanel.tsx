@@ -1,12 +1,12 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
+import { Lesson } from '../../models/lesson'
 
 interface Props {
   onClose: () => void
-  children: ReactNode
-  title: ReactNode
+  lesson: Lesson
 }
 
-export default function HandbookPanel({ onClose, children, title }: Props) {
+export default function LessonPanel({ onClose, lesson }: Props) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -31,8 +31,16 @@ export default function HandbookPanel({ onClose, children, title }: Props) {
       >
         X
       </button>
-      {title}
-      {children}
+      <p key={lesson.id}>{lesson.name}</p>
+      {lesson.handbookUrl !== null && (
+        <iframe
+          src={lesson.handbookUrl}
+          title={lesson.name}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="aspect-video w-full"
+        />
+      )}
     </div>
   )
 }

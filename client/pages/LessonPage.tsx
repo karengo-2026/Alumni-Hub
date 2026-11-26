@@ -1,0 +1,183 @@
+// Import functions from our app and packages
+import { useState } from 'react'
+import { useParams } from 'react-router'
+import { useLesson } from '../hooks/useLesson'
+import LecturePanel from '../components/LecturePanel'
+import HandbookPanel from '../components/ResourcePanel'
+import LessonPanel from '../components/LessonPanel'
+
+//New type for "ActivePanel"
+type ActivePanel =
+  | { type: 'lesson'; id: number }
+  | { type: 'lecture'; id: number }
+  | { type: 'resource'; id: number }
+  | null
+
+export function LessonPage() {
+  // our identifier for useParams
+  const { id } = useParams()
+
+  // useLesson hook query for our states of rendering data
+  const { data: lessons, isLoading, error } = useLesson(Number(id))
+
+  // useState for panel states
+  const [activePanel, setActivePanel] = useState<ActivePanel>(null)
+
+  // Show the user our data is loading
+  if (isLoading) {
+    return <p>Loading....</p>
+  }
+
+  // Check if there are errors
+  if (error) {
+    return <p> {error.message}</p>
+  }
+
+  // Check if lessons are found
+  if (!lessons) {
+    return <p>No lessons found</p>
+  }
+
+  // Declare lesson property varibles
+  const currentLesson = lessons.lesson
+  const currentLectures = lessons.lectures
+  const currentResources = lessons.resources
+
+  // Find selectedLecture
+  const selectedLecture = currentLectures.find(
+    (lecture) =>
+      activePanel?.id === lecture.id && activePanel?.type === 'lecture',
+  )
+
+  // Find selectedResource
+  const selectedResource = currentResources.find(
+    (resource) =>
+      activePanel?.id === resource.id && activePanel?.type === 'resource',
+  )
+
+  // Return information and buttons to the user
+  return (
+    <div className="page">
+      <span className="lesson-num">{currentLesson.lessonNumber}</span>
+      <h1>{`${currentLesson.name}`}</h1>
+      <div>
+        {/* Lesson */}
+        {currentLesson.handbookUrl !== null && (
+          <div>
+            <h3>Student Handbook</h3>
+            <div className="row">
+              {/* Button to activate side panel and onClick property to set state*/}
+              <button
+                onClick={() =>
+                  setActivePanel({ type: 'lesson', id: currentLesson.id })
+                }
+              >
+                <span className="pill bg-yellow mr-3">Handbook</span>
+                {`${currentLesson.name}`}
+              </button>
+            </div>
+          </div>
+        )}
+        {/* Conditional rendering the Lecute and Resource panels*/}
+      </div>
+      {/* Lectures */}
+      {currentLectures.length !== 0 && (
+        <div>
+          <h3>Lectures</h3>
+          {currentLectures.map((lecture) => (
+            <div key={lecture.id} className="row">
+              <button
+                onClick={() =>
+                  setActivePanel({
+                    type: 'lecture',
+                    id: lecture.id,
+                  })
+                }
+              >
+                <span className="pill bg-lilac mr-3">Video</span>
+                {lecture.title}
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Code from Class */}
+      {currentLesson.codeFromClassUrl !== null && (
+        <div>
+          <h3>Code from Class</h3>
+          <div className="row">
+            <span className="pill mr-3 bg-black text-white">Code</span>
+            <a href={currentLesson.codeFromClassUrl}>
+              {`${currentLesson.name}`}
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Resources */}
+      {currentResources.length !== 0 && (
+        <div>
+          <h3>Extra Resources</h3>
+          {currentResources.map((resource) => (
+            <div className="row" key={resource.id}>
+              {resource.type === 'Docs' ? (
+                <div>
+                  <span className="pill bg-green mr-3 text-black">
+                    {resource.type}
+                  </span>
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {resource.title}
+                  </a>
+                </div>
+              ) : (
+                <button
+                  onClick={() =>
+                    setActivePanel({
+                      type: 'resource',
+                      id: resource.id,
+                    })
+                  }
+                >
+                  <span className="pill bg-green mr-3 text-black">
+                    {resource.type}
+                  </span>
+
+                  {resource.title}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {/* Conditional Lecture Panel Rendering */}
+      {activePanel?.type === 'lecture' && selectedLecture && (
+        <LecturePanel
+          lecture={selectedLecture}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+      {/* Conditional Resource Panel Rendering*/}
+      {activePanel?.type === 'resource' && selectedResource && (
+        <HandbookPanel
+          resource={selectedResource}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+      {/* Conditional Lesson Panel Rendering */}
+      {activePanel?.type === 'lesson' && (
+        <LessonPanel
+          lesson={currentLesson}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+    </div>
+  )
+}
+
+// Export LessonPage to use across our app
+export default LessonPage

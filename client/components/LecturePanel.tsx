@@ -1,23 +1,13 @@
-// LecturePanel.tsx – YouTube embed (youtube-nocookie.com/embed/ + youtubeId)
-// List of the lesson's other lectures to switch between, "Watch on YouTube" link
-{
-  /* <iframe
- src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
-  title={lecture.title}
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-  className="aspect-video w-full"
-/> */
-}
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
+import { Lecture } from '../../models/lecture'
 
 interface Props {
   onClose: () => void
-  children: ReactNode
-  title: ReactNode
+  lecture: Lecture
 }
 
-export default function LecturePanel({ onClose, children, title }: Props) {
+export default function LecturePanel({ onClose, lecture }: Props) {
+  // Escape functionality
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -42,8 +32,14 @@ export default function LecturePanel({ onClose, children, title }: Props) {
       >
         X
       </button>
-      {title}
-      {children}
+      <p key={lecture.id}>{lecture.title}</p>
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
+        title={lecture.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="aspect-video w-full"
+      />
     </div>
   )
 }
