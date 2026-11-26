@@ -70,7 +70,7 @@ export function LessonPage() {
               setActivePanel({ type: 'lesson', id: currentLesson.id })
             }
           >
-            <span className="pill bg-yellow mr-3">Video</span>
+            <span className="pill bg-yellow mr-3">Handbook</span>
             {`${currentLesson.name}`}
           </button>
         </div>
@@ -90,7 +90,7 @@ export function LessonPage() {
                 })
               }
             >
-              <span className="pill bg-lilac mr-3">Handbook</span>
+              <span className="pill bg-lilac mr-3">Video</span>
               {lecture.title}
             </button>
           </div>
@@ -114,12 +114,20 @@ export function LessonPage() {
       <div>
         <h3>Extra Resources</h3>
         {currentResources.map((resource) => (
-          <div key={resource.id}>
+          <div className="row" key={resource.id}>
             {resource.type === 'Docs' ? (
-              <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                <span className='pill mr-3 bg-black text-white'>{resource.type}</span>
-                {resource.title}
-              </a>
+              <div>
+                <span className="pill bg-green mr-3 text-black">
+                  {resource.type}
+                </span>
+                <a
+                  href={resource.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {resource.title}
+                </a>
+              </div>
             ) : (
               <button
                 onClick={() =>
@@ -129,7 +137,10 @@ export function LessonPage() {
                   })
                 }
               >
-                <span className='pill mr-3 bg-black text-white'>{resource.type}</span>
+                <span className="pill bg-green mr-3 text-black">
+                  {resource.type}
+                </span>
+
                 {resource.title}
               </button>
             )}
