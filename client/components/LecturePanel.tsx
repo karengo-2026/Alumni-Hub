@@ -54,28 +54,28 @@ export default function LecturePanel({
           {lectures.map((lect) => {
             if (lect.id === lecture.id) {
               return (
-                <div className='row'>
-                <button
-                  type="button"
-                  onClick={() => onSelectedLecture(lect.id)}
-                  // className="absolute right-3 top-3 z-10 rounded-full p-2"
-                > 
-                  <span className="pill bg-lilac mr-3">Video</span>
-                  {lect.title}
-                </button>
+                <div className="row">
+                  <button
+                    type="button"
+                    onClick={() => onSelectedLecture(lect.id)}
+                    // className="absolute right-3 top-3 z-10 rounded-full p-2"
+                  >
+                    <span className="pill bg-lilac mr-3">Video</span>
+                    {lect.title}
+                  </button>
                 </div>
               )
             } else {
               return (
-                <div className='row'>
-                <button
-                  type="button"
-                  onClick={() => onSelectedLecture(lect.id)}
-                  // className="absolute right-3 top-3 z-10 rounded-full p-2"
-                >
-                  <span className="pill bg-lilac mr-3">Video</span>
-                  {lect.title}
-                </button>
+                <div className="row">
+                  <button
+                    type="button"
+                    onClick={() => onSelectedLecture(lect.id)}
+                    // className="absolute right-3 top-3 z-10 rounded-full p-2"
+                  >
+                    <span className="pill bg-lilac mr-3">Video</span>
+                    {lect.title}
+                  </button>
                 </div>
               )
             }

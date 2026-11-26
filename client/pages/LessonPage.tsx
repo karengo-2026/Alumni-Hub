@@ -160,7 +160,9 @@ export function LessonPage() {
           lecture={selectedLecture}
           onClose={() => setActivePanel(null)}
           lectures={currentLectures}
-          onSelectedLecture={(id) => setActivePanel({type: 'lecture', id: id})}
+          onSelectedLecture={(id) =>
+            setActivePanel({ type: 'lecture', id: id })
+          }
         />
       )}
       {/* Conditional Resource Panel Rendering*/}
