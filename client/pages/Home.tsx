@@ -9,29 +9,23 @@ const resources = [
     id: 1,
     unit_id: null,
     type: 'Handbook',
-    title: 'Student Handbook: Guides',
-    url: 'https://student-handbook.devacademy.life/guides',
+    title: 'Deployment Guides',
+    url: 'https://student-handbook.devacademy.life/guides/deploying',
   },
   {
     id: 2,
     unit_id: null,
-    type: 'Docs',
-    title: 'MDN Web Docs',
-    url: 'https://developer.mozilla.org/en-US/',
+    type: 'Challenges',
+    title: 'Karengo Git Hub: Challenges + Projects',
+    url: 'https://github.com/karengo-2026',
   },
-  {
-    id: 31,
-    unit_id: null,
-    type: 'Guide',
-    title: 'Introduction to promptkit and AI',
-    url: 'https://www.youtube.com/watch?v=z5-2cLSFMDc',
-  },
+
   {
     id: 4,
     unit_id: null,
     type: 'Guide',
-    title: 'Deployment Guides',
-    url: 'https://student-handbook.devacademy.life/guides/deploying',
+    title: 'Introduction to promptkit and AI',
+    url: 'https://www.youtube.com/watch?v=z5-2cLSFMDc',
   },
 ]
 
@@ -114,7 +108,7 @@ export default function Home() {
       <section className="card">
         <div className="flex items-center justify-between">
           <h2>Resources & Guides</h2>
-          <Link to="/resources">See all {resources.length}</Link>
+          <Link to="/resources">See all resources + Guides</Link>
         </div>
 
         {resources.map((resource) => (
