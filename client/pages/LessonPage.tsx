@@ -1,5 +1,5 @@
 // Import functions from our app and packages
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { useLesson } from '../hooks/useLesson'
 import LecturePanel from '../components/LecturePanel'
@@ -19,6 +19,15 @@ export function LessonPage() {
 
   // useLesson hook query for our states of rendering data
   const { data: lessons, isLoading, error } = useLesson(Number(id))
+
+  //-----------------------------------------------------------------------------------Hannah Addition Sam + Josh to check ----------------------------
+  // Remember this lesson for "Continue where you left off" (this browser only)
+  useEffect(() => {
+    if (lessons) {
+      localStorage.setItem('lastLessonId', String(lessons.lesson.id))
+    }
+  }, [lessons])
+  //-----------------------------------------------------------------------------------Hannah Addition Sam + Josh to check ----------------------------
 
   // useState for panel states
   const [activePanel, setActivePanel] = useState<ActivePanel>(null)

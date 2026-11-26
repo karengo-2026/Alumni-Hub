@@ -54,7 +54,7 @@
   }
 
   h1 {
-    @apply text-4xl leading-tight tracking-tight md:text-5xl;
+    @apply text-6xl leading-tight tracking-tight md:text-6xl;
   }
 
   h2 {
@@ -311,7 +311,7 @@
   }
 
   .side-unit {
-    @apply text-muted text-sm;
+    @apply text-muted text-sm font-mono;
   }
 
   /* Active unit */
@@ -381,13 +381,19 @@
     @apply bg-ink text-paper relative flex flex-col items-start gap-4 overflow-hidden p-10;
   }
 
-  .hero .label,
-  .hero .crumb,
-  .hero p {
-    @apply text-grey;
+  .hero .label {
+    @apply text-mint font-mono ;
+  }
+  .hero .crumb { @apply text-sm  text-grey; }
+    .hero p {
+    @apply text-grey text-xl max-w-[calc(100%-23rem)] truncate;
+  }
+
+  .hero h2 {
+    @apply text-5xl;
   }
 
   .hero-number {
-    @apply font-display text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
+    @apply font-mono text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
   }
 }
