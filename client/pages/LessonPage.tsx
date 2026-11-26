@@ -102,7 +102,9 @@ export function LessonPage() {
       {currentLesson.codeFromClassUrl !== null && (
         <div>
           <h3>Code from Class</h3>
+
           <div className="row">
+            <span className="pill mr-3 bg-black text-white">Code</span>
             <a href={currentLesson.codeFromClassUrl}>
               {`${currentLesson.name}`}
             </a>
