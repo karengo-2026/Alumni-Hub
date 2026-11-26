@@ -8,24 +8,32 @@ const resources = [
   {
     id: 1,
     unit_id: null,
-    type: 'Handbook',
-    title: 'Deployment Guides',
-    url: 'https://student-handbook.devacademy.life/guides/deploying',
+    type: 'Challenges',
+    title: 'Karengo Git Hub: Challenges + Projects',
+    url: 'https://github.com/karengo-2026',
   },
   {
     id: 2,
     unit_id: null,
-    type: 'Challenges',
-    title: 'Karengo Git Hub: Challenges + Projects',
-    url: 'https://github.com/karengo-2026',
+    type: 'Handbook',
+    title: 'Deployment Guides',
+    url: 'https://student-handbook.devacademy.life/guides/deploying',
+  },
+
+  {
+    id: 3,
+    unit_id: null,
+    type: 'Cheat Sheet',
+    title: 'Git Cheat Sheet',
+    url: 'https://git-scm.com/cheat-sheet',
   },
 
   {
     id: 4,
     unit_id: null,
-    type: 'Guide',
-    title: 'Introduction to promptkit and AI',
-    url: 'https://www.youtube.com/watch?v=z5-2cLSFMDc',
+    type: 'Cheat Sheet',
+    title: 'Get started with Tailwind CSS',
+    url: 'https://tailwindcss.com/docs/installation/using-vite',
   },
 ]
 
@@ -107,8 +115,8 @@ export default function Home() {
 
       <section className="card">
         <div className="flex items-center justify-between">
-          <h2>Resources & Guides</h2>
-          <Link to="/resources">See all resources + Guides</Link>
+          <h2>Quick Links</h2>
+          <Link to="/resources">View all resourses</Link>
         </div>
 
         {resources.map((resource) => (
