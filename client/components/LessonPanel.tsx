@@ -32,7 +32,7 @@ export default function LessonPanel({ onClose, lesson }: Props) {
         X
       </button>
       <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-y-auto bg-white shadow-2xl">
-        <p key={lesson.id}>{lesson.name}</p>
+        <p key={lesson.id}></p>
         {lesson.handbookUrl !== null && (
           <iframe
             src={lesson.handbookUrl}
