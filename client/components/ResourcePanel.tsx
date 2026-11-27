@@ -37,7 +37,7 @@ export default function ResourcePanel({ onClose, resource }: Props) {
         title={resource.title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
-        className="aspect-video w-full"
+        className="h-full w-full"
       />
     </div>
   )
