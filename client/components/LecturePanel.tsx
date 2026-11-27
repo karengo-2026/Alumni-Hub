@@ -39,7 +39,7 @@ export default function LecturePanel({
       >
         X
       </button>
-      <p key={lecture.id}>{lecture.title}</p>
+      <p key={lecture.id}></p>
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
         title={lecture.title}
