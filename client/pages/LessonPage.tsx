@@ -67,7 +67,7 @@ export function LessonPage() {
   // Return information and buttons to the user
   return (
     <div className="page">
-      <span className='crumb'>
+      <span className="crumb">
         <span className="lesson-num">{currentLesson.lessonNumber}</span>
         <Link to="/">Home</Link>
       </span>
@@ -81,82 +81,79 @@ export function LessonPage() {
       <div>
         {/* Lesson */}
         {currentLesson.handbookUrl !== null && (
-          <div>
+          <div className="card">
             <h3>Student Handbook</h3>
-            {/* <div className="row"> */}
-              {/* Button to activate side panel and onClick property to set state*/}
-              <button
-                onClick={() =>
-                  setActivePanel({ type: 'lesson', id: currentLesson.id })
-                }
-                className='row w-full'
-              >
-                <span className="pill bg-yellow mr-3">Handbook</span>
-                {`${currentLesson.name}`}
-              </button>
-            </div>
-          // </div>
+            {/* Button to activate side panel and onClick property to set state*/}
+            <button
+              onClick={() =>
+                setActivePanel({ type: 'lesson', id: currentLesson.id })
+              }
+              className="row"
+            >
+              <span className="pill bg-yellow mr-3">Handbook</span>
+              <span className="row-title">{`${currentLesson.name}`}</span>
+              <span className="row-description">View it here →</span>
+            </button>
+          </div>
         )}
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
       {/* Lectures */}
       {currentLectures.length !== 0 && (
-        <div>
+        <div className="card">
           <h3>Lectures</h3>
           {currentLectures.map((lecture) => (
-            <div key={lecture.id} className="row">
-              <button
-                onClick={() =>
-                  setActivePanel({
-                    type: 'lecture',
-                    id: lecture.id,
-                  })
-                }
-              >
-                <span className="pill bg-lilac mr-3">Video</span>
-                {lecture.title}
-              </button>
-            </div>
+            // <div key={lecture.id} className="row">
+            <button
+              onClick={() =>
+                setActivePanel({
+                  type: 'lecture',
+                  id: lecture.id,
+                })
+              }
+              key={lecture.id}
+              className="row"
+            >
+              <span className="pill bg-lilac mr-3">Video</span>
+              <span className="row-title">{lecture.title}</span>
+              <span className="row-description">View it here →</span>
+            </button>
+            // </div>
           ))}
         </div>
       )}
 
       {/* Code from Class */}
       {currentLesson.codeFromClassUrl !== null && (
-        <div>
+        <div className="card">
           <h3>Code from Class</h3>
-          <div className="row">
+          <a href={currentLesson.codeFromClassUrl} className="row">
             <span className="pill mr-3 bg-black text-white">Code</span>
-            <a 
-              href={currentLesson.codeFromClassUrl}
-              className='no-underline hover:bg-transparent cursor-default'
-            >
-              {`${currentLesson.name}`}
-            </a>
-          </div>
+            <span className="row-title">{`${currentLesson.name}`}</span>
+            <span className="row-description">View it here →</span>
+          </a>
         </div>
       )}
 
       {/* Resources */}
       {currentResources.length !== 0 && (
-        <div>
+        <div className="card">
           <h3>Extra Resources</h3>
           {currentResources.map((resource) => (
-            <div className="row" key={resource.id}>
+            <div key={resource.id}>
               {resource.type === 'Docs' ? (
-                <div>
+                <a
+                  href={resource.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="row"
+                >
                   <span className="pill bg-green mr-3 text-black">
                     {resource.type}
                   </span>
-                  <a
-                    href={resource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className='no-underline hover:bg-transparent cursor-default'
-                  >
-                    {resource.title}
-                  </a>                  
-                </div>
+                  <span className="row-title">{resource.title}</span>
+                  <span className="row-description">View it here →</span>
+                </a>
               ) : (
                 <button
                   onClick={() =>
@@ -165,12 +162,13 @@ export function LessonPage() {
                       id: resource.id,
                     })
                   }
+                  className="row"
                 >
                   <span className="pill bg-green mr-3 text-black">
                     {resource.type}
                   </span>
-
-                  {resource.title}
+                  <span className="row-title">{resource.title}</span>
+                  <span className="row-description">View it here →</span>
                 </button>
               )}
             </div>
