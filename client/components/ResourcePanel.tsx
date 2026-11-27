@@ -23,15 +23,15 @@ export default function ResourcePanel({ onClose, resource }: Props) {
 
   return (
     <div className="panels relative ml-auto">
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close"
-        className="absolute right-3 top-3 z-10 rounded-full p-2"
-      >
-        X
-      </button>
       <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-y-auto bg-white shadow-2xl">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 rounded-full p-2"
+        >
+          X
+        </button>
         <p key={resource.id}></p>
         <iframe
           src={resource.url}
