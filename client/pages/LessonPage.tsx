@@ -1,6 +1,6 @@
 // Import functions from our app and packages
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
+import { useParams, Link } from 'react-router'
 import { useLesson } from '../hooks/useLesson'
 import LecturePanel from '../components/LecturePanel'
 import HandbookPanel from '../components/ResourcePanel'
@@ -67,25 +67,35 @@ export function LessonPage() {
   // Return information and buttons to the user
   return (
     <div className="page">
-      <span className="lesson-num">{currentLesson.lessonNumber}</span>
+      <span className='crumb'>
+        <span className="lesson-num">{currentLesson.lessonNumber}</span>
+        <Link to="/">Home</Link>
+      </span>
       <h1>{`${currentLesson.name}`}</h1>
+      <div>
+        <h3>Description</h3>
+        <div>
+          <p>{currentLesson.description}</p>
+        </div>
+      </div>
       <div>
         {/* Lesson */}
         {currentLesson.handbookUrl !== null && (
           <div>
             <h3>Student Handbook</h3>
-            <div className="row">
+            {/* <div className="row"> */}
               {/* Button to activate side panel and onClick property to set state*/}
               <button
                 onClick={() =>
                   setActivePanel({ type: 'lesson', id: currentLesson.id })
                 }
+                className='row w-full'
               >
                 <span className="pill bg-yellow mr-3">Handbook</span>
                 {`${currentLesson.name}`}
               </button>
             </div>
-          </div>
+          // </div>
         )}
         {/* Conditional rendering the Lecute and Resource panels*/}
       </div>
@@ -117,7 +127,10 @@ export function LessonPage() {
           <h3>Code from Class</h3>
           <div className="row">
             <span className="pill mr-3 bg-black text-white">Code</span>
-            <a href={currentLesson.codeFromClassUrl}>
+            <a 
+              href={currentLesson.codeFromClassUrl}
+              className='no-underline hover:bg-transparent cursor-default'
+            >
               {`${currentLesson.name}`}
             </a>
           </div>
@@ -139,9 +152,10 @@ export function LessonPage() {
                     href={resource.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className='no-underline hover:bg-transparent cursor-default'
                   >
                     {resource.title}
-                  </a>
+                  </a>                  
                 </div>
               ) : (
                 <button
