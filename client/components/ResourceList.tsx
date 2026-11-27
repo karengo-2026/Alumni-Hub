@@ -29,7 +29,7 @@ export default function ResourceList({ resources }: Props) {
             {resource.type}
           </span>
           <span className="row-title">{resource.title}</span>
-          <span className="row-description">Read it here →</span>
+          <span className="row-description">View it here →</span>
         </a>
       ))}
     </div>
