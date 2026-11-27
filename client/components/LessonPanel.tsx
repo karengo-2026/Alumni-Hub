@@ -31,16 +31,18 @@ export default function LessonPanel({ onClose, lesson }: Props) {
       >
         X
       </button>
-      <p key={lesson.id}>{lesson.name}</p>
-      {lesson.handbookUrl !== null && (
-        <iframe
-          src={lesson.handbookUrl}
-          title={lesson.name}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="h-full w-full"
-        />
-      )}
+      <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-y-auto bg-white shadow-2xl">
+        <p key={lesson.id}>{lesson.name}</p>
+        {lesson.handbookUrl !== null && (
+          <iframe
+            src={lesson.handbookUrl}
+            title={lesson.name}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="h-full w-full"
+          />
+        )}
+      </div>
     </div>
   )
 }
