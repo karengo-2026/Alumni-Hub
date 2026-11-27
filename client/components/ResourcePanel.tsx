@@ -32,7 +32,7 @@ export default function ResourcePanel({ onClose, resource }: Props) {
         X
       </button>
       <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-y-auto bg-white shadow-2xl">
-        <p key={resource.id}>{resource.title}</p>
+        <p key={resource.id}></p>
         <iframe
           src={resource.url}
           title={resource.title}
