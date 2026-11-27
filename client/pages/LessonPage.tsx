@@ -73,9 +73,8 @@ export function LessonPage() {
       </span>
       <h1>{`${currentLesson.name}`}</h1>
       <div>
-        <h3>Description</h3>
         <div>
-          <p>{currentLesson.description}</p>
+          <p className='description'>{currentLesson.description}</p>
         </div>
       </div>
       <div>
