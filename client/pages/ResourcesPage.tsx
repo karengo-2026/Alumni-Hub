@@ -1,7 +1,6 @@
 import { useResources } from '../hooks/useResources.ts'
 import { useState } from 'react'
 import type { Resource, ResourceType } from '../../models/resource.ts'
-import AddResourceForm from '../components/AddResourceForm.tsx'
 import ResourceList from '../components/ResourceList.tsx'
 
 const resourceGroups = [
@@ -115,7 +114,6 @@ export default function ResourcesPage() {
             )
           })
         )}
-        <AddResourceForm />
       </section>
     </div>
   )
