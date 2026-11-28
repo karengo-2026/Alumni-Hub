@@ -12,13 +12,13 @@ function SidebarLessons({ unitId }: { unitId: number }) {
     <ul>
       {unit?.lessons.map((lesson) => (
         <li key={lesson.id}>
-          <Link to={`/lessons/${lesson.id}`}>
+          <NavLink to={`/lessons/${lesson.id}`}>
             <span className="lesson-num">
               {/* Pad single-digit lesson numbers with a leading zero, e.g. 01 */}
               {String(lesson.lessonNumber).padStart(2, '0')}
             </span>
             {lesson.name}
-          </Link>
+          </NavLink>
         </li>
       ))}
     </ul>
@@ -37,6 +37,7 @@ function SidebarUnit({ unit }: { unit: Unit }) {
       <div className={isActive ? 'side-unit-row active' : 'side-unit-row'}>
         <button
           type="button"
+          className="side-toggle"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label={`${open ? 'Collapse' : 'Expand'} Unit ${unit.number}`}
