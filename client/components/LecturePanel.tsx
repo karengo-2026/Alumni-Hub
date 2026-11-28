@@ -31,58 +31,62 @@ export default function LecturePanel({
 
   return (
     <div className="panels relative ml-auto">
-      <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-y-auto bg-white shadow-2xl">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-10 rounded-full p-2"
-        >
-          X
-        </button>
-        <p key={lecture.id}></p>
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
-          title={lecture.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="aspect-video w-full"
-        />
+      <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-hidden bg-white shadow-2xl">
+        <div className="flex h-12 shrink-0 items-center justify-end border-b border-gray-200 px-2">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-full p-2"
+          >
+            X
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <p key={lecture.id}></p>
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
+            title={lecture.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="aspect-video w-full"
+          />
 
-        {lectures.length > 1 && (
-          <div>
-            <h3>Other lectures</h3>
-            {lectures.map((lect) => {
-              if (lect.id === lecture.id) {
-                return (
-                  <div className="row">
-                    <button
-                      type="button"
-                      onClick={() => onSelectedLecture(lect.id)}
-                      // className="absolute right-3 top-3 z-10 rounded-full p-2"
-                    >
-                      <span className="pill bg-lilac mr-3">Video</span>
-                      {lect.title}
-                    </button>
-                  </div>
-                )
-              } else {
-                return (
-                  <div className="row">
-                    <button
-                      type="button"
-                      onClick={() => onSelectedLecture(lect.id)}
-                      // className="absolute right-3 top-3 z-10 rounded-full p-2"
-                    >
-                      <span className="pill bg-lilac mr-3">Video</span>
-                      {lect.title}
-                    </button>
-                  </div>
-                )
-              }
-            })}
-          </div>
-        )}
+          {lectures.length > 1 && (
+            <div>
+              <h3>Other lectures</h3>
+              {lectures.map((lect) => {
+                if (lect.id === lecture.id) {
+                  return (
+                    <div className="row">
+                      <button
+                        type="button"
+                        onClick={() => onSelectedLecture(lect.id)}
+                        // className="absolute right-3 top-3 z-10 rounded-full p-2"
+                      >
+                        <span className="pill bg-lilac mr-3">Video</span>
+                        {lect.title}
+                      </button>
+                    </div>
+                  )
+                } else {
+                  return (
+                    <div className="row">
+                      <button
+                        type="button"
+                        onClick={() => onSelectedLecture(lect.id)}
+                        // className="absolute right-3 top-3 z-10 rounded-full p-2"
+                      >
+                        <span className="pill bg-lilac mr-3">Video</span>
+                        {lect.title}
+                      </button>
+                    </div>
+                  )
+                }
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

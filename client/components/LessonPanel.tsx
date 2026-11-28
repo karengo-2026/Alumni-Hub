@@ -23,25 +23,29 @@ export default function LessonPanel({ onClose, lesson }: Props) {
 
   return (
     <div className="panels relative ml-auto">
-      <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-y-auto bg-white shadow-2xl">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-10 rounded-full p-2"
-        >
-          X
-        </button>
-        <p key={lesson.id}></p>
-        {lesson.handbookUrl !== null && (
-          <iframe
-            src={lesson.handbookUrl}
-            title={lesson.name}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="h-full w-full"
-          />
-        )}
+      <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-hidden bg-white shadow-2xl">
+        <div className="flex h-12 shrink-0 items-center justify-end border-b border-gray-200 px-2">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-full p-2"
+          >
+            X
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <p key={lesson.id}></p>
+          {lesson.handbookUrl !== null && (
+            <iframe
+              src={lesson.handbookUrl}
+              title={lesson.name}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full"
+            />
+          )}
+        </div>
       </div>
     </div>
   )
