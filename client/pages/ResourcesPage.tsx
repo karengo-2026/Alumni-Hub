@@ -47,39 +47,47 @@ export default function ResourcesPage() {
       </p>
 
       <section aria-labelledby="resources-heading">
-        <label htmlFor="unit-filter">Unit</label>
-        <select
-          id="unit-filter"
-          value={selectedUnit}
-          onChange={(event) => setSelectedUnit(event.target.value)}
-        >
-          <option value="all">All units</option>
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <label className="label" htmlFor="unit-filter">
+            Unit
+          </label>
+          <select
+            className="btn"
+            id="unit-filter"
+            value={selectedUnit}
+            onChange={(event) => setSelectedUnit(event.target.value)}
+          >
+            <option value="all">All units</option>
 
-          {resourceGroups.map((group) => (
-            <option
-              key={group.unitId ?? 'general'}
-              value={group.unitId === null ? 'general' : String(group.unitId)}
-            >
-              {group.title}
-            </option>
-          ))}
-        </select>
+            {resourceGroups.map((group) => (
+              <option
+                key={group.unitId ?? 'general'}
+                value={group.unitId === null ? 'general' : String(group.unitId)}
+              >
+                {group.title}
+              </option>
+            ))}
+          </select>
 
-        <label htmlFor="type-filter">Type</label>
-        <select
-          id="type-filter"
-          value={selectedType}
-          onChange={(event) =>
-            setSelectedType(event.target.value as ResourceType | 'all')
-          }
-        >
-          <option value="all">All types</option>
-          <option value="Docs">Docs</option>
-          <option value="Handbook">Handbook</option>
-          <option value="Guide">Guide</option>
-          <option value="Cheatsheet">Cheatsheet</option>
-          <option value="Video">Video</option>
-        </select>
+          <label className="label" htmlFor="type-filter">
+            Type
+          </label>
+          <select
+            className="btn"
+            id="type-filter"
+            value={selectedType}
+            onChange={(event) =>
+              setSelectedType(event.target.value as ResourceType | 'all')
+            }
+          >
+            <option value="all">All types</option>
+            <option value="Docs">Docs</option>
+            <option value="Handbook">Handbook</option>
+            <option value="Guide">Guide</option>
+            <option value="Cheatsheet">Cheatsheet</option>
+            <option value="Video">Video</option>
+          </select>
+        </div>
 
         {resources.length === 0 ? (
           <p>No resources available yet.</p>
