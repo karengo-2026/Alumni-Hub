@@ -1,5 +1,6 @@
 import { Lecture } from '../../models/lecture.ts'
 import type { Lesson } from '../../models/lesson.ts'
+import { Unit } from '../../models/unit.ts'
 import db from './connection.ts'
 
 export async function getLessonById(id: number): Promise<Lesson | undefined> {
@@ -63,6 +64,10 @@ export async function searchLessons(term: string): Promise<Lesson[]> {
     )
     .orderBy('unit_id')
     .orderBy('lesson_number')
+}
+
+export async function getUnitInfoById(id: number): Promise<Unit | undefined> {
+  return db('units').where({ id }).select('id', 'number', 'name').first()
 }
 
 export { getResourcesByLessonId } from './resources.ts'
