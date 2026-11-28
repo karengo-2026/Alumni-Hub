@@ -23,6 +23,7 @@ export default function ResourcePanel({ onClose, resource }: Props) {
 
   return (
     <div className="panels relative ml-auto">
+      <div aria-hidden="true" className="fixed inset-0 bg-black/50" />
       <div className="z-9999 fixed inset-y-0 right-0 flex w-1/2 flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex h-12 shrink-0 items-center justify-end border-b border-gray-200 px-2">
           <button
