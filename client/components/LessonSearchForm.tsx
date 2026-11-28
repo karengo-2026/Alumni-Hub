@@ -24,6 +24,7 @@ export default function LessonSearchForm() {
       <input
         id="lesson-search"
         type="search"
+        aria-label="Search lessons"
         value={term}
         onChange={(event) => setTerm(event.target.value)}
         placeholder="🔍  Search e.g. 'React'"

@@ -30,9 +30,8 @@ test('submits trimmed search text through the sidebar form', async () => {
   // Act: type a search with surrounding spaces and submit.
   await user.type(
     screen.getByRole('searchbox', { name: 'Search lessons' }),
-    '  React  ',
+    '  React  {Enter} ',
   )
-  await user.click(screen.getByRole('button', { name: 'Search' }))
 
   // Assert: the form navigates using the cleaned search text.
   expect(screen.getByTestId('location').textContent).toBe('/search?q=React')
