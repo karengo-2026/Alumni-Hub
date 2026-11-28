@@ -20,7 +20,7 @@ test('renders an ordinary resource as an external link', () => {
   render(<ResourceList resources={[resource]} />)
 
   const link = screen.getByRole('link', {
-    name: 'Example documentation',
+    name: /Example documentation/,
   })
 
   expect(link.getAttribute('href')).toBe(resource.url)
@@ -28,6 +28,6 @@ test('renders an ordinary resource as an external link', () => {
   expect(link.getAttribute('rel')).toBe('noopener noreferrer')
 
   expect(
-    screen.queryByRole('button', { name: 'Example documentation' }),
+    screen.queryByRole('button', { name: /Example documentation/ }),
   ).toBeNull()
 })

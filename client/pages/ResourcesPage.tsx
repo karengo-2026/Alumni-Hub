@@ -1,6 +1,6 @@
 import { useResources } from '../hooks/useResources.ts'
 import { useState } from 'react'
-import type { Resource, ResourceType } from '../../models/resource.ts'
+import type { ResourceType } from '../../models/resource.ts'
 import AddResourceForm from '../components/AddResourceForm.tsx'
 import ResourceList from '../components/ResourceList.tsx'
 
@@ -15,7 +15,7 @@ const resourceGroups = [
 ]
 
 export default function ResourcesPage() {
-  const [selectedResource] = useState<Resource | null>(null)
+  // const [selectedResource] = useState<Resource | null>(null)
   const [selectedUnit, setSelectedUnit] = useState('all')
   const [selectedType, setSelectedType] = useState<ResourceType | 'all'>('all')
   const { data: resources, isPending, isError } = useResources()
@@ -39,47 +39,55 @@ export default function ResourcesPage() {
   })
 
   return (
-    <div
-      className={`grid items-start gap-6 p-6 ${
-        selectedResource ? 'lg:grid-cols-2' : ''
-      }`}
-    >
+    <div className="page">
+      <h1 id="resources-heading">Resources &amp; guides</h1>
+      <p className="description">
+        Official docs, handbook guides and the cohort’s own cheat sheets,
+        grouped by the unit they help with.
+      </p>
+
       <section aria-labelledby="resources-heading">
-        <h1 id="resources-heading">Resources &amp; guides</h1>
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <label className="label" htmlFor="unit-filter">
+            Unit
+          </label>
+          <select
+            className="btn"
+            id="unit-filter"
+            value={selectedUnit}
+            onChange={(event) => setSelectedUnit(event.target.value)}
+          >
+            <option value="all">All units</option>
 
-        <label htmlFor="unit-filter">Unit</label>
-        <select
-          id="unit-filter"
-          value={selectedUnit}
-          onChange={(event) => setSelectedUnit(event.target.value)}
-        >
-          <option value="all">All units</option>
+            {resourceGroups.map((group) => (
+              <option
+                key={group.unitId ?? 'general'}
+                value={group.unitId === null ? 'general' : String(group.unitId)}
+              >
+                {group.title}
+              </option>
+            ))}
+          </select>
 
-          {resourceGroups.map((group) => (
-            <option
-              key={group.unitId ?? 'general'}
-              value={group.unitId === null ? 'general' : String(group.unitId)}
-            >
-              {group.title}
-            </option>
-          ))}
-        </select>
-
-        <label htmlFor="type-filter">Type</label>
-        <select
-          id="type-filter"
-          value={selectedType}
-          onChange={(event) =>
-            setSelectedType(event.target.value as ResourceType | 'all')
-          }
-        >
-          <option value="all">All types</option>
-          <option value="Docs">Docs</option>
-          <option value="Handbook">Handbook</option>
-          <option value="Guide">Guide</option>
-          <option value="Cheatsheet">Cheatsheet</option>
-          <option value="Video">Video</option>
-        </select>
+          <label className="label" htmlFor="type-filter">
+            Type
+          </label>
+          <select
+            className="btn"
+            id="type-filter"
+            value={selectedType}
+            onChange={(event) =>
+              setSelectedType(event.target.value as ResourceType | 'all')
+            }
+          >
+            <option value="all">All types</option>
+            <option value="Docs">Docs</option>
+            <option value="Handbook">Handbook</option>
+            <option value="Guide">Guide</option>
+            <option value="Cheatsheet">Cheatsheet</option>
+            <option value="Video">Video</option>
+          </select>
+        </div>
 
         {resources.length === 0 ? (
           <p>No resources available yet.</p>
@@ -105,7 +113,7 @@ export default function ResourcesPage() {
             }
 
             return (
-              <section key={group.unitId ?? 'general'}>
+              <section className="card mb-4" key={group.unitId ?? 'general'}>
                 <h2>
                   {group.title} ({groupResources.length})
                 </h2>
