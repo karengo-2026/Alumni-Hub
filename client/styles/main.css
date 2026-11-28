@@ -287,6 +287,9 @@
   .sidebar button {
     @apply text-muted mt-1 text-xs;
   }
+    .sidebar .side-toggle {
+    @apply text-ink hover:bg-grey mt-0 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-lg;
+  }
 
 
   /* -------------------------------------------------------
