@@ -10,7 +10,9 @@ function UnitPage() {
 
   return (
     <div className="page">
-      <span className="crumb">Course units / Unit {unit.number}</span>
+      <span className="crumb">
+        <Link to="/">Home</Link> / Unit {unit.number}
+      </span>
       <h1>
         Unit {unit.number}: {unit.name}
       </h1>
