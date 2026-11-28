@@ -18,18 +18,20 @@ export default function LessonSearchForm() {
 
   return (
     <form role="search" onSubmit={handleSubmit}>
-      <label htmlFor="lesson-search">Search lessons</label>
+      {/* <label className="side-unit" htmlFor="lesson-search">
+        Search lessons
+      </label> */}
       <input
         id="lesson-search"
         type="search"
         value={term}
         onChange={(event) => setTerm(event.target.value)}
-        placeholder="e.g. React"
-        className="w-full rounded border p-2"
+        placeholder="🔍  Search e.g. 'React'"
+        className="mb-3 w-full border-2 p-2"
       />
-      <button type="submit" className="btn mt-2">
+      {/* <button type="submit" className="btn mt-2">
         Search
-      </button>
+      </button> */}
     </form>
   )
 }
