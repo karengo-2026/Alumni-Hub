@@ -37,7 +37,7 @@ export default function LessonPanel({ onClose, lesson }: Props) {
               Unit {lesson.unitId} · Lesson {lesson.lessonNumber}
             </p>
 
-            {/* Open student handbook externally*/}
+            {/* Open student handbook externally
             <div>
               {lesson.handbookUrl && (
                 <a
@@ -49,7 +49,7 @@ export default function LessonPanel({ onClose, lesson }: Props) {
                   Open in the Student Handbook↗
                 </a>
               )}
-            </div>
+            </div> */}
           </div>
 
           <button
