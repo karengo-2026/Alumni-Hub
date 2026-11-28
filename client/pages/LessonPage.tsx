@@ -178,6 +178,7 @@ export function LessonPage() {
       {activePanel?.type === 'lecture' && selectedLecture && (
         <LecturePanel
           lecture={selectedLecture}
+          lesson={currentLesson}
           onClose={() => setActivePanel(null)}
           lectures={currentLectures}
           onSelectedLecture={(id) =>
@@ -189,6 +190,7 @@ export function LessonPage() {
       {activePanel?.type === 'resource' && selectedResource && (
         <HandbookPanel
           resource={selectedResource}
+          lesson={currentLesson}
           onClose={() => setActivePanel(null)}
         />
       )}
