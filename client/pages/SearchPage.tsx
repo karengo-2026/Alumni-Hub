@@ -19,25 +19,34 @@ export default function SearchPage() {
   }
 
   return (
-    <section aria-labelledby="search-heading">
+    <section className="page" aria-labelledby="search-heading">
       <h1 id="search-heading">Search</h1>
 
       {term === '' ? (
-        <p>Enter a lesson name or description in the sidebar search.</p>
+        <p className="description">
+          Enter a lesson name or description in the sidebar search.
+        </p>
       ) : (
-        <div>
-          <p>Lessons matching “{term}”</p>
+        <div className="card">
+          <h2>Lessons matching “{term}”</h2>
           <p>{lessons?.length ?? 0} lessons found.</p>
 
           {/* Display each matching lesson as a link to its page. */}
           {lessons?.length === 0 ? (
             <p role="status">No lessons match your search.</p>
           ) : (
-            <ul>
+            <ul className="flex flex-col gap-3">
               {lessons?.map((lesson) => (
                 <li key={lesson.id}>
-                  <Link to={`/lessons/${lesson.id}`}>{lesson.name}</Link>
-                  <p>{lesson.description}</p>
+                  <Link to={`/lessons/${lesson.id}`} className="row">
+                    <span className="row-title flex-none">{lesson.name}</span>
+                    <span className="row-description min-w-0 flex-1 truncate">
+                      {lesson.description}
+                    </span>
+                    <span className=" bg-mint row-description line-clamp-2 max-w-sm">
+                      View lesson →
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
