@@ -37,4 +37,32 @@ export async function getLecturesByLessonId(
   return result
 }
 
+// Find lessons by their name or description.
+export async function searchLessons(term: string): Promise<Lesson[]> {
+  // Remove spaces from the beginning and end.
+  const searchTerm = term.trim()
+
+  // Return no results if the search text is empty.
+  if (searchTerm === '') {
+    return []
+  }
+
+  // Match the search text anywhere in the name OR description.
+  return db('lessons')
+    .where('name', 'like', `%${searchTerm}%`)
+    .orWhere('description', 'like', `%${searchTerm}%`)
+    .select(
+      'id',
+      'unit_id as unitId',
+      'lesson_number as lessonNumber',
+      'name',
+      'description',
+      'source',
+      'handbook_url as handbookUrl',
+      'code_from_class_url as codeFromClassUrl',
+    )
+    .orderBy('unit_id')
+    .orderBy('lesson_number')
+}
+
 export { getResourcesByLessonId } from './resources.ts'
