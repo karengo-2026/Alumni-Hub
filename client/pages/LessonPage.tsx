@@ -51,6 +51,7 @@ export function LessonPage() {
   const currentLesson = lessons.lesson
   const currentLectures = lessons.lectures
   const currentResources = lessons.resources
+  const currentUnit = lessons.unit
 
   // Find selectedLecture
   const selectedLecture = currentLectures.find(
@@ -68,8 +69,14 @@ export function LessonPage() {
   return (
     <div className="page">
       <span className="crumb">
-        <span className="lesson-num">{currentLesson.lessonNumber}</span>
+        {/* <span className="lesson-num">{currentLesson.lessonNumber}</span> */}
         <Link to="/">Home</Link>
+        <span> / </span>
+        <Link to={`/units/${currentUnit.id}`}>
+          Unit {currentUnit.number}: {currentUnit.name}
+        </Link>
+        <span> / </span>
+        <span>{String(currentLesson.lessonNumber).padStart(2, '0')}</span>
       </span>
       <h1>{`${currentLesson.name}`}</h1>
       <div>
@@ -126,7 +133,7 @@ export function LessonPage() {
       {currentLesson.codeFromClassUrl !== null && (
         <div className="card">
           <h3>Code from Class</h3>
-          <a href={currentLesson.codeFromClassUrl} className="row">
+          <a href={currentLesson.codeFromClassUrl} className="row" target='_blank'>
             <span className="pill mr-3 bg-black text-white">Code</span>
             <span className="row-title">{`${currentLesson.name}`}</span>
             <span className="row-description">View it here →</span>
