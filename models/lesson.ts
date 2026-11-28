@@ -1,5 +1,6 @@
 import type { Lecture } from './lecture.ts'
 import type { Resource } from './resource.ts'
+import type { Unit } from './unit.ts'
 
 /** Where a lesson comes from: the Student Handbook, or an extra from the Karengo 2026 Miro board. */
 export type LessonSource = 'handbook' | 'miro'
@@ -41,4 +42,5 @@ export interface LessonInformation {
   lesson: Lesson
   resources: Resource[]
   lectures: Lecture[]
+  unit: Unit
 }
