@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, useMatch } from 'react-router'
 import { useUnit, useUnits } from '../hooks/useUnits.ts'
 import type { Unit } from '../../models/unit.ts'
+import LessonSearchForm from './LessonSearchForm.tsx'
 
 // Helper function ai guided:
 function SidebarLessons({ unitId }: { unitId: number }) {
@@ -65,6 +66,8 @@ function Sidebar() {
           <small>Kārengo Collective</small>
         </span>
       </Link>
+
+      <LessonSearchForm />
 
       <h2 className="label">Course units</h2>
       <ul>
