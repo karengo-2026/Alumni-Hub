@@ -81,7 +81,7 @@ export function LessonPage() {
       <h1>{`${currentLesson.name}`}</h1>
       <div>
         <div>
-          <p className='description'>{currentLesson.description}</p>
+          <p className="description">{currentLesson.description}</p>
         </div>
       </div>
       <div>
@@ -133,7 +133,11 @@ export function LessonPage() {
       {currentLesson.codeFromClassUrl !== null && (
         <div className="card">
           <h3>Code from Class</h3>
-          <a href={currentLesson.codeFromClassUrl} className="row" target='_blank'>
+          <a
+            href={currentLesson.codeFromClassUrl}
+            className="row"
+            target="_blank"
+          >
             <span className="pill mr-3 bg-black text-white">Code</span>
             <span className="row-title">{`${currentLesson.name}`}</span>
             <span className="row-description">View it here →</span>

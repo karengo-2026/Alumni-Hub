@@ -67,14 +67,7 @@ export async function searchLessons(term: string): Promise<Lesson[]> {
 }
 
 export async function getUnitInfoById(id: number): Promise<Unit | undefined> {
-  return db('units')
-    .where({ id })
-    .select(
-      'id',
-      'number',
-      'name'
-    )
-    .first()
+  return db('units').where({ id }).select('id', 'number', 'name').first()
 }
 
 export { getResourcesByLessonId } from './resources.ts'
