@@ -27,7 +27,7 @@ export default function LessonSearchForm() {
         value={term}
         onChange={(event) => setTerm(event.target.value)}
         placeholder="🔍  Search e.g. 'React'"
-        className="mb-3 w-full border-2 p-2"
+        className="border-1 mb-3 w-full p-2"
       />
       {/* <button type="submit" className="btn mt-2">
         Search
