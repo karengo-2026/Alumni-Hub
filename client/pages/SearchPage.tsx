@@ -48,9 +48,7 @@ export default function SearchPage() {
                     <span className="row-description min-w-0 flex-1 truncate">
                       {lesson.description}
                     </span>
-                    <span className=" bg-mint row-description line-clamp-2 max-w-sm">
-                      View lesson →
-                    </span>
+                    <span className="pill">View lesson →</span>
                   </Link>
                 </li>
               ))}

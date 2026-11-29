@@ -8,7 +8,7 @@ const resources = [
   {
     id: 1,
     unit_id: null,
-    type: 'Challenges',
+    type: 'Challenge',
     title: 'Karengo Git Hub: Challenges + Projects',
     url: 'https://github.com/karengo-2026',
   },
@@ -23,7 +23,7 @@ const resources = [
   {
     id: 3,
     unit_id: null,
-    type: 'Cheat Sheet',
+    type: 'Docs',
     title: 'Git Cheat Sheet',
     url: 'https://git-scm.com/cheat-sheet',
   },
@@ -31,7 +31,7 @@ const resources = [
   {
     id: 4,
     unit_id: null,
-    type: 'Cheat Sheet',
+    type: 'Docs',
     title: 'Get started with Tailwind CSS',
     url: 'https://tailwindcss.com/docs/installation/using-vite',
   },
