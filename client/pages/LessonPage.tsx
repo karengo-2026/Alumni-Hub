@@ -151,14 +151,14 @@ export function LessonPage() {
           <h3>Extra Resources</h3>
           {currentResources.map((resource) => (
             <div key={resource.id}>
-              {resource.type === 'Docs' ? (
+              {['Docs', 'Challenge'].includes(resource.type) ? (
                 <a
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="row"
                 >
-                  <span className="pill bg-green mr-3 text-black">
+                  <span className={`pill pill-${resource.type.toLowerCase()}`}>
                     {resource.type}
                   </span>
                   <span className="row-title">{resource.title}</span>
@@ -174,7 +174,7 @@ export function LessonPage() {
                   }
                   className="row"
                 >
-                  <span className="pill bg-green mr-3 text-black">
+                  <span className={`pill pill-${resource.type.toLowerCase()}`}>
                     {resource.type}
                   </span>
                   <span className="row-title">{resource.title}</span>

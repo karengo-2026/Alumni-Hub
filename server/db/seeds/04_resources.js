@@ -301,5 +301,15 @@ export async function seed(knex) {
       title: 'Unit 6 - T06: Custom hooks - Code Demo',
       url: 'https://www.youtube.com/watch?v=2h1B5TNmB0Y',
     },
+
+    //Additions----------------------------------------------------------------------------------------------------------------
+    {
+      id: 45,
+      unit_id: 6,
+      type: 'Challenge',
+      title: 'Challenge: jwt-auth',
+      url: 'https://github.com/karengo-2026/jwt-auth',
+    },
+    //Additions----------------------------------------------------------------------------------------------------------------
   ])
 }

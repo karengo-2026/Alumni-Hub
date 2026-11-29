@@ -113,6 +113,7 @@ export default function AddResourceForm() {
             <option value="Handbook">Handbook</option>
             <option value="Guide">Guide</option>
             <option value="Cheatsheet">Cheatsheet</option>
+            <option value="Challenge">Challenge</option>
             <option value="Video">Video</option>
           </select>
         </div>

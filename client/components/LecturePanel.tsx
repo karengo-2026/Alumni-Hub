@@ -57,7 +57,7 @@ export default function LecturePanel({
             X
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="bg-grey min-h-0 flex-1 overflow-y-auto p-8">
           <p key={lecture.id}></p>
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${lecture.youtubeId}`}
@@ -68,12 +68,12 @@ export default function LecturePanel({
           />
 
           {lectures.length > 1 && (
-            <div>
+            <div className=" mt-4">
               <h3>Other lectures</h3>
               {lectures.map((lect) => {
                 if (lect.id === lecture.id) {
                   return (
-                    <div className="row">
+                    <div className="row bg-lilac mb-3">
                       <button
                         type="button"
                         onClick={() => onSelectedLecture(lect.id)}
@@ -86,13 +86,13 @@ export default function LecturePanel({
                   )
                 } else {
                   return (
-                    <div className="row">
+                    <div className="row mb-3">
                       <button
                         type="button"
                         onClick={() => onSelectedLecture(lect.id)}
                         // className="absolute right-3 top-3 z-10 rounded-full p-2"
                       >
-                        <span className="pill bg-lilac mr-3">Video</span>
+                        <span className="pill bg-yellow mr-3">Video</span>
                         {lect.title}
                       </button>
                     </div>
