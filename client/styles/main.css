@@ -1,4 +1,3 @@
-
 /* =========================================================
    1. IMPORTS
    ========================================================= */
@@ -6,7 +5,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap');
 
 @import 'tailwindcss';
-
 
 /* =========================================================
    2. DESIGN TOKENS
@@ -22,7 +20,7 @@
   --color-mint: #03ff9e;
   --color-lilac: #cc97ff;
   --color-yellow: #fff061;
-    --color-pink: #fd09d0;
+  --color-pink: #fd09d0;
 
   /* Neutrals */
   --color-grey: #e2e2e2;
@@ -34,7 +32,6 @@
   --font-body: 'Inter Tight', Arial, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, Menlo, monospace;
 }
-
 
 /* =========================================================
    3. BASE STYLES
@@ -97,14 +94,12 @@
   }
 }
 
-
 /* =========================================================
    4. SHARED COMPONENT STYLES
    Reusable styles used across multiple components.
    ========================================================= */
 
 @layer components {
-
   /* -------------------------------------------------------
      Layout
      ------------------------------------------------------- */
@@ -114,14 +109,14 @@
   }
 
   .panels {
-  @apply border-line bg-paper fixed inset-y-0 right-0 z-20 flex w-[45vw] flex-col border-l-2;
-}
+    @apply border-line bg-paper fixed inset-y-0 right-0 z-20 flex w-[45vw] flex-col border-l-2;
+  }
   .scrim {
     @apply bg-ink/35 fixed inset-0 z-10;
   }
 
   .panel-head {
-    @apply border-line bg-surface flex items-start justify-between gap-3 border-b-2 px-6 pt-5 pb-4;
+    @apply border-line bg-surface flex items-start justify-between gap-3 border-b-2 px-6 pb-4 pt-5;
   }
 
   .panel-head h2 {
@@ -144,8 +139,6 @@
     @apply size-full;
   }
 
-
-
   /* -------------------------------------------------------
      Typography
      ------------------------------------------------------- */
@@ -159,26 +152,40 @@
   }
 
   .label {
-    @apply text-muted font-body text-sm font-semibold tracking-widest uppercase;
+    @apply text-muted font-body text-sm font-semibold uppercase tracking-widest;
   }
 
   .crumb {
     @apply text-muted font-mono text-sm;
   }
 
-
   /* -------------------------------------------------------
      Buttons
      ------------------------------------------------------- */
 
   .btn {
-  @apply border-line bg-surface inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-semibold no-underline;
-}
+    @apply border-line bg-surface inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-semibold no-underline;
+  }
 
   .btn-primary {
     @apply bg-mint border-mint text-ink;
   }
 
+  /* Position each decorative arrow relative to its dropdown wrapper. */
+  .resource-filter-wrap {
+    @apply relative inline-block;
+  }
+
+  /* Hide the native arrow and reserve space for our replacement. */
+  .resource-filter {
+    @apply appearance-none pr-11;
+  }
+
+  /* Draw a downward chevron using two borders. */
+  .resource-filter-wrap::after {
+    content: '';
+    @apply pointer-events-none absolute right-4 top-1/2 size-2 -translate-y-1/2 rotate-45 border-b-2 border-r-2;
+  }
 
   /* -------------------------------------------------------
      Cards, Tiles & Rows
@@ -201,10 +208,9 @@
     @apply border-line bg-surface hover:bg-lilac flex flex-col gap-1 border-2 p-4 no-underline;
   }
 
-     .row {
+  .row {
     @apply border-line bg-surface hover:bg-lilac flex w-full cursor-pointer items-center gap-3 border-2 px-4 py-3 text-left no-underline;
   }
-  
 
   .row-title {
     @apply flex-1 font-medium;
@@ -215,27 +221,26 @@
   }
 
   .list {
-  @apply border-line bg-surface flex flex-col border-2;
-}
+    @apply border-line bg-surface flex flex-col border-2;
+  }
 
-.list .row {
-  @apply border-0;
-}
+  .list .row {
+    @apply border-0;
+  }
 
-.list .row + .row {
-  @apply border-line border-t-2;
-}
+  .list .row + .row {
+    @apply border-line border-t-2;
+  }
 
-/* Playing lecture */
-.row.active {
-  @apply bg-mint;
-}
+  /* Playing lecture */
+  .row.active {
+    @apply bg-mint;
+  }
 
-/* Lesson names inside rows use an h3, which is too big by default */
-.row-title h3 {
-  @apply font-body text-base font-medium;
-}
-
+  /* Lesson names inside rows use an h3, which is too big by default */
+  .row-title h3 {
+    @apply font-body text-base font-medium;
+  }
 
   /* -------------------------------------------------------
      Pills
@@ -270,8 +275,7 @@
     @apply bg-pink;
   }
 
-
-/* =========================================================
+  /* =========================================================
    5. SIDEBAR
    Component-specific styles for Sidebar.tsx
    ========================================================= */
@@ -293,10 +297,9 @@
   .sidebar button {
     @apply text-muted mt-1 text-xs;
   }
-    .sidebar .side-toggle {
+  .sidebar .side-toggle {
     @apply text-ink hover:bg-grey mt-0 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-lg;
   }
-
 
   /* -------------------------------------------------------
      Sidebar Brand
@@ -314,17 +317,16 @@
     @apply font-display block text-xl font-bold;
   }
 
-
   /* -------------------------------------------------------
      Sidebar Units
      ------------------------------------------------------- */
 
   .side-unit-row {
-    @apply flex items-start gap-1 px-3 py-2  hover:bg-lilac;
+    @apply hover:bg-lilac flex items-start gap-1 px-3  py-2;
   }
 
   .side-unit {
-    @apply text-muted text-sm font-mono;
+    @apply text-muted font-mono text-sm;
   }
 
   /* Active unit */
@@ -341,24 +343,21 @@
     @apply text-ink font-medium;
   }
 
-
   /* -------------------------------------------------------
      Sidebar Lessons
      ------------------------------------------------------- */
 
- .sidebar ul ul {
-  @apply gap-0 pt-2 pl-8;
-}
+  .sidebar ul ul {
+    @apply gap-0 pl-8 pt-2;
+  }
 
-.sidebar ul ul a {
-  @apply flex items-baseline px-2 py-2 text-sm  hover:bg-lilac;
-}
+  .sidebar ul ul a {
+    @apply hover:bg-lilac flex items-baseline px-2 py-2  text-sm;
+  }
 
   .sidebar ul ul a.active {
-  @apply bg-mint text-ink font-semibold;
-}
-
-
+    @apply bg-mint text-ink font-semibold;
+  }
 
   /* -------------------------------------------------------
      Sidebar Navigation
@@ -382,24 +381,24 @@
   }
 }
 
-
 /* =========================================================
    6. HOME HERO
    Component-specific styles for the homepage hero.
    ========================================================= */
 
 @layer components {
-
   .hero {
     @apply bg-ink text-paper relative flex flex-col items-start gap-4 overflow-hidden p-10;
   }
 
   .hero .label {
-    @apply text-mint font-mono ;
+    @apply text-mint font-mono;
   }
-  .hero .crumb { @apply text-sm  text-grey; }
-    .hero p {
-    @apply text-grey text-xl max-w-[calc(100%-23rem)] truncate;
+  .hero .crumb {
+    @apply text-grey  text-sm;
+  }
+  .hero p {
+    @apply text-grey max-w-[calc(100%-23rem)] truncate text-xl;
   }
 
   .hero h2 {
@@ -407,6 +406,6 @@
   }
 
   .hero-number {
-    @apply font-mono text-mint/25 pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[16rem] leading-none select-none;
+    @apply text-mint/25 pointer-events-none absolute -right-4 top-1/2 -translate-y-1/2 select-none font-mono text-[16rem] leading-none;
   }
 }
