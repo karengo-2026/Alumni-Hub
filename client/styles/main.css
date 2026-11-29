@@ -22,6 +22,7 @@
   --color-mint: #03ff9e;
   --color-lilac: #cc97ff;
   --color-yellow: #fff061;
+    --color-pink: #fd09d0;
 
   /* Neutrals */
   --color-grey: #e2e2e2;
@@ -241,27 +242,32 @@
      ------------------------------------------------------- */
 
   .pill {
-    @apply bg-mint font-mono shrink-0 rounded-full px-4 py-1 text-sm  border-line border-2;
+    @apply bg-mint border-line shrink-0 rounded-full border-2 px-4 py-1 font-mono text-sm;
   }
 
-    .pill-handbook,
-  .pill-cheatsheet,
-  .pill-stretch {
+  .pill-handbook,
+  .pill-cheatsheet {
     @apply bg-yellow;
   }
 
-  .pill-video,
-  .pill-lecture,
-  .pill-guide {
+  .pill-video {
     @apply bg-lilac;
+  }
+
+  .pill-code {
+    @apply bg-ink text-surface;
   }
 
   .pill-docs {
     @apply bg-mint;
   }
 
-  .pill-code {
-    @apply bg-ink text-surface;
+  .pill-guide {
+    @apply bg-grey;
+  }
+
+  .pill-challenge {
+    @apply bg-pink;
   }
 
 

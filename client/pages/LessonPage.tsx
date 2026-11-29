@@ -158,7 +158,8 @@ export function LessonPage() {
                   rel="noopener noreferrer"
                   className="row"
                 >
-                  <span className="pill bg-green mr-3 text-black">
+                  {/* <span className="pill bg-green mr-3 text-black"> */}
+                  <span className={`pill pill-${resource.type.toLowerCase()}`}>
                     {resource.type}
                   </span>
                   <span className="row-title">{resource.title}</span>
@@ -174,7 +175,8 @@ export function LessonPage() {
                   }
                   className="row"
                 >
-                  <span className="pill bg-green mr-3 text-black">
+                  {/* <span className="pill bg-green mr-3 text-black"> */}
+                  <span className={`pill pill-${resource.type.toLowerCase()}`}>
                     {resource.type}
                   </span>
                   <span className="row-title">{resource.title}</span>
