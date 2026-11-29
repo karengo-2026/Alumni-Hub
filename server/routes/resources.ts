@@ -62,6 +62,7 @@ router.post(
         'Guide',
         'Cheatsheet',
         'Video',
+        'Challenge',
       ]
 
       if (!body.type || !allowedTypes.includes(body.type)) {

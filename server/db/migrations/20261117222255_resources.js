@@ -10,7 +10,14 @@ export async function up(knex) {
       .onDelete('SET NULL')
       .defaultTo(null) // null = General
     table
-      .enu('type', ['Docs', 'Handbook', 'Guide', 'Cheatsheet', 'Video'])
+      .enu('type', [
+        'Docs',
+        'Handbook',
+        'Guide',
+        'Cheatsheet',
+        'Video',
+        'Challenge',
+      ])
       .notNullable()
     table.string('title').notNullable()
     table.string('url').notNullable()

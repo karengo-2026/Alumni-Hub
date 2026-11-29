@@ -74,5 +74,7 @@ export async function seed(knex) {
     { lesson_id: 52, resource_id: 28 }, // Full Stack Challenge → Deploying a full-stack web app
     { lesson_id: 52, resource_id: 29 }, // Full Stack Challenge → Deploying a full-stack web app with a database
     { lesson_id: 52, resource_id: 30 }, // Full Stack Challenge → Deploying a full-stack web app with a database and authentication
+    //addition
+    { lesson_id: 51, resource_id: 45 }, // Auth
   ])
 }
