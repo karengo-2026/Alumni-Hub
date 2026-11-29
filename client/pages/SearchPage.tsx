@@ -33,7 +33,12 @@ export default function SearchPage() {
 
           {/* Display each matching lesson as a link to its page. */}
           {lessons?.length === 0 ? (
-            <p role="status">No lessons match your search.</p>
+            <div>
+              <p role="status">No lessons match your search.</p>
+              <Link to="/" className="btn mt-3">
+                Return home
+              </Link>
+            </div>
           ) : (
             <ul className="flex flex-col gap-3">
               {lessons?.map((lesson) => (
