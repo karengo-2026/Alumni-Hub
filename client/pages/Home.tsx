@@ -82,10 +82,7 @@ export default function Home() {
           )}
           {lastLesson.description && <p>{lastLesson.description}</p>}
 
-          <Link
-            to={`/lessons/${lastLesson.lessonNumber}`}
-            className="btn btn-primary"
-          >
+          <Link to={`/lessons/${lastLesson.id}`} className="btn btn-primary">
             {savedId ? 'Resume →' : 'Start →'}
           </Link>
         </section>
