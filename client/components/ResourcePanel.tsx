@@ -48,7 +48,7 @@ export default function ResourcePanel({ onClose, resource, lesson }: Props) {
             X
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="bg-grey min-h-0 flex-1 overflow-y-auto p-8">
           <p key={resource.id}></p>
           <iframe
             src={resource.url}
