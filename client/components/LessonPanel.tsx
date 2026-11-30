@@ -36,20 +36,6 @@ export default function LessonPanel({ onClose, lesson }: Props) {
             <p className="text-sm text-gray-600">
               Unit {lesson.unitId} · Lesson {lesson.lessonNumber}
             </p>
-
-            {/* Open student handbook externally
-            <div>
-              {lesson.handbookUrl && (
-                <a
-                  href={lesson.handbookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-blue-700 underline hover:text-blue-900"
-                >
-                  Open in the Student Handbook↗
-                </a>
-              )}
-            </div> */}
           </div>
 
           <button
@@ -71,6 +57,20 @@ export default function LessonPanel({ onClose, lesson }: Props) {
               allowFullScreen
               className="h-full w-full"
             />
+          )}
+
+          {/* Footer */}
+          {lesson.handbookUrl && (
+            <div className="absolute inset-x-0 text-center">
+              <a
+                href={lesson.handbookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium no-underline"
+              >
+                Open in the Student Handbook↗
+              </a>
+            </div>
           )}
         </div>
       </div>
