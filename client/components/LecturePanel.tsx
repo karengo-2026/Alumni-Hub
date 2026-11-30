@@ -111,7 +111,7 @@ export default function LecturePanel({
               rel="noopener noreferrer"
               className=" text-sm font-medium no-underline"
             >
-              Open in YouTube ↗
+               <div className="text-red-600">Open in YouTube ↗</div>
             </a>
           </div>
         )}
