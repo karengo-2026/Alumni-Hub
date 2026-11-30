@@ -102,6 +102,19 @@ export default function LecturePanel({
             </div>
           )}
         </div>
+        {/* Footer */}
+        {lecture.youtubeId && (
+          <div className=" mb-3 mt-3 text-center ">
+            <a
+              href={`https://www.youtube.com/watch?v=${lecture.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className=" text-sm font-medium no-underline"
+            >
+              Open in YouTube ↗
+            </a>
+          </div>
+        )}
       </div>
     </div>
   )
