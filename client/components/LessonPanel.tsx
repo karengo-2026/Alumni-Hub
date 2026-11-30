@@ -58,21 +58,20 @@ export default function LessonPanel({ onClose, lesson }: Props) {
               className="h-full w-full"
             />
           )}
-
-          {/* Footer */}
-          {lesson.handbookUrl && (
-            <div className="absolute inset-x-0 text-center">
-              <a
-                href={lesson.handbookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium no-underline"
-              >
-                Open in the Student Handbook↗
-              </a>
-            </div>
-          )}
         </div>
+        {/* Footer */}
+        {lesson.handbookUrl && (
+          <div className=" mb-3 mt-3 text-center ">
+            <a
+              href={lesson.handbookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className=" text-sm font-medium no-underline"
+            >
+              Open in the Student Handbook ↗
+            </a>
+          </div>
+        )}
       </div>
     </div>
   )
