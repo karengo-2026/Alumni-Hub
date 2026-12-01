@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import Home from '../../pages/Home.tsx'
+import Home from '../Home.tsx'
 
 // Fake the hooks so Home can render without a server
 vi.mock('../../hooks/useUnits.ts', () => ({
