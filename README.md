@@ -1,34 +1,82 @@
-# Boilerplate: Fullstack with Sass
+# 💻 Alumni Hub
 
-## Setup
+### Everything you learned. Everything you need to revisit.
+Alumni Hub is a centralised learning resource platform built for Dev Academy graduates.
+It helps alumni quickly revisit concepts and find learning materials from their time at Dev Academy, all in one place.
 
-### What's included
+Instead of hunting through the handbook, Miro, YouTube and GitHub, Alumni Hub brings lessons and their associated resources together so you can refresh your knowledge whenever you need it.
 
-This repo includes:
+### ✨ Features
+- 🔎 Search lessons – Find lessons by keyword.
+- 📚 Browse units – Explore the course units and their lessons in order.
+- 🔗 Centralised resources – Access the student handbook pages, lecture recordings, class code, challenges and additional learning resources from each lesson.
+- 🏠 Continue learning – Pick up where you left off with your last viewed lesson.
 
-* a single, simple API endpoint (`/api/v1/fruits`)
-* frontend routing via react-router
-* an auth0 setup waiting to be configured
-* an example database module (`server/db/fruits.js`)
-* an API client module (`client/apis/fruits.js`)
-* configuration for Vitest and testing library
-* configuration for server-side debugging in VS Code
-* configuration for preprocessing css with tailwind support
+### 🚀 Installation
 
-### Installation
-
-#### **From the Github UI**
-
-See the instructions [here](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template) to use Github's feature to create a new repo from a template.
-
+Clone this repository
 ```
 git clone [your-project-ssh-address]
 cd [your-project-name]
-npm install # to install dependencies
-npm run dev # to start the dev server
 ```
 
-You can find the server running on [http://localhost:3000](http://localhost:3000) and the client running on [http://localhost:5173](http://localhost:5173).
+Install dependencies
+```
+npm install
+```
 
----
-[Provide feedback on this repo](https://docs.google.com/forms/d/e/1FAIpQLSfw4FGdWkLwMLlUaNQ8FtP2CTJdGDUv6Xoxrh19zIrJSkvT4Q/viewform?usp=pp_url&entry.1958421517=boilerplate-fullstack)
+Run database migrations
+```
+npm run knex migrate:latest
+```
+
+Run database seeds
+```
+npm run knex seed:run
+```
+
+Run dev servers
+```
+npm run dev 
+```
+
+### Development Servers 
+Once running, you can access:
+- Server: [http://localhost:3000](http://localhost:3000)
+- Client: [http://localhost:5173](http://localhost:5173).
+
+### Tech Stack
+Frontend: 
+- React and TypeScript​
+- React Router​
+- TanStack Query​
+- Tailwind CSS​
+
+Backend: 
+- Express​
+- Knex​
+- SQLite3 ​
+- Auth0 (coming soon)
+
+Other: 
+- Vitest​
+- ESLint and Prettier
+- GitHub Actions ​​
+- GitHub Projects ​
+
+### Future Development 
+We don't want to stop here. Let's keep building
+- [ ] Review the seed data​ - Check every unit, lesson, lecture and link is correct.​
+- [ ] Add lecture slides​ - Show each lecture’s slides next to its recording.​
+- [ ] Expand application structure - Bump to our agreed MVP 2.
+- [ ] Authentication ​- Allow Dev Academy alumni to access restricted lecture recordings​.
+- [ ] Personal notes​ - Let alumni save their own notes on any lesson.
+- [ ] Change cohort - Feature to select your cohort which would change GitHub links and cohort naming​.​
+
+### Contributors
+This project was a group project as part of Dev Academy Aotearoa. 
+
+- [@joshuafoleynz](https://github.com/joshuafoleynz)
+- [@HannahWLS](https://github.com/HannahWLS)
+- [@samuel-tiller](https://github.com/samuel-tiller)
+- [@lance-mafi](https://github.com/lance-mafi)
