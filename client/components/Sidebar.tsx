@@ -28,7 +28,11 @@ function SidebarLessons({ unitId }: { unitId: number }) {
 // Helper function ai guided:
 function SidebarUnit({ unit }: { unit: Unit }) {
   const match = useMatch('/units/:unitId/*')
-  const isActive = match?.params.unitId === String(unit.id)
+  const exactMatch = useMatch('/units/:unitId')
+
+  const isActive =
+    match?.params.unitId === String(unit.id) ||
+    exactMatch?.params.unitId === String(unit.id)
 
   const [open, setOpen] = useState(false)
 
