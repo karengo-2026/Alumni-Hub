@@ -12,7 +12,10 @@ function SidebarLessons({ unitId }: { unitId: number }) {
     <ul>
       {unit?.lessons.map((lesson) => (
         <li key={lesson.id}>
-          <NavLink to={`/lessons/${lesson.id}`}>
+          <NavLink
+            to={`/lessons/${lesson.id}`}
+            className={({ isActive }) => (isActive ? 'active' : '')}
+          >
             <span className="lesson-num">
               {/* Pad single-digit lesson numbers with a leading zero, e.g. 01 */}
               {String(lesson.lessonNumber).padStart(2, '0')}
