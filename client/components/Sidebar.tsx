@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, NavLink, useMatch } from 'react-router'
 import { useUnit, useUnits } from '../hooks/useUnits.ts'
 import type { Unit } from '../../models/unit.ts'
