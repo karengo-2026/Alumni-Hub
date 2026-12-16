@@ -39,6 +39,8 @@ function SidebarUnit({ unit }: { unit: Unit }) {
 
   const [open, setOpen] = useState(false)
 
+  const barOpened = isActive || open
+
   return (
     <li>
       <div className={isActive ? 'side-unit-row active' : 'side-unit-row'}>
@@ -46,10 +48,10 @@ function SidebarUnit({ unit }: { unit: Unit }) {
           type="button"
           className="side-toggle"
           onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-label={`${open ? 'Collapse' : 'Expand'} Unit ${unit.number}`}
+          aria-expanded={barOpened}
+          aria-label={`${barOpened ? 'Collapse' : 'Expand'} Unit ${unit.number}`}
         >
-          {open ? '▾' : '▸'}
+          {barOpened ? '▾' : '▸'}
         </button>
         <Link to={`/units/${unit.id}`} className="flex flex-col">
           <span className="side-unit">Unit {unit.number}</span>
